@@ -14,6 +14,9 @@ The site uses a dark, glass-style design shared by every page (`styles.css`). `s
 - **Page transitions:** cross-document view transitions where the browser supports them, otherwise a curtain wipe and a fade-in.
 - **Interaction:** 3D card tilt with glare, magnetic buttons, word-by-word headline reveals (`data-split`), scroll reveals (`data-reveal`), count-up stats (`data-count`), a scroll-lit philosophy statement, and animated catalog filtering.
 - **Hardware:** The Bond Case is a CSS 3D model you can drag to rotate.
+- **Home page (`home.js`):** a short logo intro on the first visit of a session, a glossy, rainbow-sheen 3D ribbon of the logo in the hero (drag to spin), and a pinned 3D carousel of all 13 apps that you move through by scrolling. On narrow screens or with reduced motion, the carousel becomes a swipeable row.
+- **Product themes:** each product page takes its colors from its app icon (`body[data-product]` rules in `styles.css`). The particles, gradients and glows follow them.
+- **Cursor and labels:** a cursor ring grows over links and shows labels such as "View" and "Drag" (`data-cursor`). Small labels decode into place as they appear. The particles move away from the mouse.
 
 No libraries or web fonts are loaded, so there are no third-party requests. Without WebGL or JavaScript the pages stay fully readable, and `prefers-reduced-motion` turns the animations off.
 

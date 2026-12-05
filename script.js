@@ -10,6 +10,15 @@
 
 window.__dwiFx = true;
 
+// Run once the first-visit intro (home page) has finished, or right away.
+function whenReady(callback) {
+  if (!document.documentElement.classList.contains("show-intro")) { callback(); return; }
+  let done = false;
+  const run = () => { if (!done) { done = true; callback(); } };
+  document.addEventListener("dwi:intro-done", run, { once: true });
+  setTimeout(run, 5000);
+}
+
 const root = document.documentElement;
 root.classList.add("js");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -260,7 +269,7 @@ document.querySelectorAll("[data-split]").forEach(element => {
       observer.unobserve(entry.target);
     });
   }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
-  items.forEach(element => observer.observe(element));
+  whenReady(() => items.forEach(element => observer.observe(element)));
   // Catalog filtering can un-hide cards that were never observed while hidden.
   document.addEventListener("dwi:catalog-updated", () => items.forEach(element => {
     if (!element.hidden && element.getBoundingClientRect().top < window.innerHeight) element.classList.add("is-in");
@@ -374,7 +383,7 @@ if (finePointer && !reduceMotion) {
   const observer = new IntersectionObserver(entries => entries.forEach(entry => {
     if (entry.isIntersecting) { run(entry.target); observer.unobserve(entry.target); }
   }), { threshold: 0.6 });
-  counters.forEach(element => observer.observe(element));
+  whenReady(() => counters.forEach(element => observer.observe(element)));
 })();
 
 /* --------------------------------------------------------------------------
@@ -517,9 +526,11 @@ if (finePointer && !reduceMotion) {
     attribute float aSeed;
     uniform mat3 uRot;
     uniform vec2 uOffset;
-    uniform float uAspect, uScale, uTime, uSize, uWave;
+    uniform vec2 uMouse;
+    uniform float uAspect, uScale, uTime, uSize, uWave, uPush;
     varying float vT;
     varying float vDepth;
+    varying float vGlow;
     void main() {
       vec3 p = aPos;
       p.y += uWave * (sin(p.x * 2.6 + uTime * 1.3) * 0.16 + cos(p.z * 3.1 + uTime) * 0.12);
@@ -528,8 +539,16 @@ if (finePointer && !reduceMotion) {
       float z = p.z + 3.4;
       vec2 proj = p.xy * (2.5 / z) * uScale;
       proj.x /= uAspect;
-      gl_Position = vec4(proj + uOffset, 0.0, 1.0);
-      gl_PointSize = uSize * (2.8 / z) * (0.55 + aSeed * 0.9);
+      vec2 pos = proj + uOffset;
+      // Points flee the cursor and glow as they pass it.
+      vec2 diff = pos - uMouse;
+      diff.x *= uAspect;
+      float dist = length(diff);
+      float field = exp(-dist * dist * 9.0) * uPush;
+      pos += (diff / max(dist, 0.0001)) * field * vec2(1.0 / uAspect, 1.0) * 0.16;
+      vGlow = field;
+      gl_Position = vec4(pos, 0.0, 1.0);
+      gl_PointSize = uSize * (2.8 / z) * (0.55 + aSeed * 0.9) * (1.0 + field * 0.8);
       vT = clamp(p.x * 0.32 + 0.5 + (aSeed - 0.5) * 0.35, 0.0, 1.0);
       vDepth = clamp((4.6 - z) / 2.4, 0.0, 1.0);
     }`;
@@ -537,19 +556,19 @@ if (finePointer && !reduceMotion) {
     precision mediump float;
     varying float vT;
     varying float vDepth;
+    varying float vGlow;
     uniform float uAlpha;
+    uniform vec3 uC1, uC2, uC3;
     void main() {
       vec2 d = gl_PointCoord - 0.5;
       float r = length(d);
       if (r > 0.5) discard;
       float a = smoothstep(0.5, 0.0, r);
       a *= a;
-      vec3 violet = vec3(0.545, 0.424, 1.0);
-      vec3 cyan = vec3(0.243, 0.878, 1.0);
-      vec3 amber = vec3(1.0, 0.541, 0.298);
-      vec3 col = mix(violet, cyan, smoothstep(0.0, 0.55, vT));
-      col = mix(col, amber, smoothstep(0.55, 1.0, vT));
-      float k = a * (0.25 + 0.75 * vDepth) * uAlpha;
+      vec3 col = mix(uC1, uC2, smoothstep(0.0, 0.55, vT));
+      col = mix(col, uC3, smoothstep(0.55, 1.0, vT));
+      col = mix(col, vec3(1.0), vGlow * 0.6);
+      float k = a * (0.25 + 0.75 * vDepth + vGlow * 1.2) * uAlpha;
       gl_FragColor = vec4(col * k, k);
     }`;
   const compile = (type, source) => {
@@ -588,6 +607,25 @@ if (finePointer && !reduceMotion) {
   const u = name => gl.getUniformLocation(program, name);
   const uRot = u("uRot"), uOffset = u("uOffset"), uAspect = u("uAspect"), uScale = u("uScale");
   const uTime = u("uTime"), uSize = u("uSize"), uWave = u("uWave"), uAlpha = u("uAlpha");
+  const uMouse = u("uMouse"), uPush = u("uPush");
+
+  // Scene colors follow the page palette (product pages override it in CSS).
+  const parseColor = value => {
+    const hex = value.trim().replace("#", "");
+    if (!/^[0-9a-f]{6}$/i.test(hex)) return null;
+    return [0, 2, 4].map(index => parseInt(hex.slice(index, index + 2), 16) / 255);
+  };
+  const styles = getComputedStyle(document.body);
+  [["uC1", "--violet", [0.545, 0.424, 1]], ["uC2", "--cyan", [0.243, 0.878, 1]], ["uC3", "--amber", [1, 0.541, 0.298]]]
+    .forEach(([name, variable, fallback]) => gl.uniform3fv(u(name), parseColor(styles.getPropertyValue(variable)) || fallback));
+  let mouseX = 9, mouseY = 9, push = 0, pushTarget = 0;
+  window.addEventListener("pointermove", event => {
+    if (event.pointerType !== "mouse") return;
+    mouseX = event.clientX / window.innerWidth * 2 - 1;
+    mouseY = 1 - event.clientY / window.innerHeight * 2;
+    pushTarget = 1;
+  }, { passive: true });
+  document.addEventListener("pointerleave", () => { pushTarget = 0; });
 
   gl.disable(gl.DEPTH_TEST);
   gl.enable(gl.BLEND);
@@ -651,6 +689,8 @@ if (finePointer && !reduceMotion) {
     gl.uniform1f(uSize, (mobile ? 5 : 6.5) * dpr);
     gl.uniform1f(uWave, state.wave);
     gl.uniform1f(uAlpha, state.alpha * (mobileShift ? 0.55 : 1));
+    gl.uniform2f(uMouse, mouseX, mouseY);
+    gl.uniform1f(uPush, push);
     gl.drawArrays(gl.POINTS, 0, COUNT);
   }
 
@@ -697,6 +737,7 @@ if (finePointer && !reduceMotion) {
     state.scale += (target.scale - state.scale) * ease * 0.6;
     state.alpha += (target.alpha - state.alpha) * ease * 0.5;
     state.wave += ((target.shape === "wave" ? 1 : 0) - state.wave) * ease * 0.5;
+    push += (pushTarget - push) * ease * 0.3;
     smoothPX += (pointerX - smoothPX) * ease * 0.4;
     smoothPY += (pointerY - smoothPY) * ease * 0.4;
     scrollVelocity *= Math.pow(0.05, dt);
@@ -714,4 +755,73 @@ if (finePointer && !reduceMotion) {
     if (document.hidden) { running = false; return; }
     if (!running) { running = true; last = performance.now(); requestAnimationFrame(frame); }
   });
+})();
+
+/* --------------------------------------------------------------------------
+   Text decode effect for small labels as they scroll into view
+   -------------------------------------------------------------------------- */
+(() => {
+  if (reduceMotion || !("IntersectionObserver" in window)) return;
+  const glyphs = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/#*+<>";
+  const labels = [...document.querySelectorAll(".section-kicker, .catalog-eyebrow, .product-meta, .collection-num, .show-cat")]
+    .filter(element => element.children.length === 0 && element.textContent.trim().length < 60);
+  const decode = element => {
+    const final = element.textContent;
+    element.setAttribute("aria-label", final);
+    const start = performance.now();
+    const duration = 700 + final.length * 18;
+    const frame = now => {
+      const t = Math.min(1, (now - start) / duration);
+      const settled = Math.floor(t * final.length);
+      element.textContent = [...final].map((char, index) => {
+        if (index < settled || char === " " || char === "/" || char === "·") return char;
+        return glyphs[(Math.random() * glyphs.length) | 0];
+      }).join("");
+      if (t < 1) requestAnimationFrame(frame);
+      else { element.textContent = final; element.removeAttribute("aria-label"); }
+    };
+    requestAnimationFrame(frame);
+  };
+  const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    observer.unobserve(entry.target);
+    decode(entry.target);
+  }), { threshold: 1 });
+  whenReady(() => labels.forEach(label => observer.observe(label)));
+})();
+
+/* --------------------------------------------------------------------------
+   Cursor ring: grows over anything clickable, shows a label on cards
+   -------------------------------------------------------------------------- */
+(() => {
+  if (!finePointer || reduceMotion) return;
+  const ring = document.createElement("div");
+  ring.className = "cursor-ring";
+  ring.setAttribute("aria-hidden", "true");
+  ring.innerHTML = "<span></span>";
+  document.body.append(ring);
+  const label = ring.firstElementChild;
+  let x = -100, y = -100, rx = -100, ry = -100, moving = false;
+  const follow = () => {
+    rx += (x - rx) * 0.2;
+    ry += (y - ry) * 0.2;
+    ring.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
+    if (Math.abs(x - rx) + Math.abs(y - ry) > 0.3) requestAnimationFrame(follow);
+    else moving = false;
+  };
+  window.addEventListener("pointermove", event => {
+    if (event.pointerType !== "mouse") return;
+    x = event.clientX; y = event.clientY;
+    if (rx === -100) { rx = x; ry = y; }
+    ring.classList.add("is-visible");
+    const target = event.target.closest?.("[data-cursor], a, button, summary, label, select, input");
+    const text = target?.closest("[data-cursor]")?.dataset.cursor || "";
+    ring.classList.toggle("is-hover", Boolean(target) && !text);
+    ring.classList.toggle("has-label", Boolean(text));
+    if (text && label.textContent !== text) label.textContent = text;
+    if (!moving) { moving = true; requestAnimationFrame(follow); }
+  }, { passive: true });
+  document.addEventListener("pointerleave", () => ring.classList.remove("is-visible"));
+  window.addEventListener("pointerdown", () => ring.classList.add("is-down"));
+  window.addEventListener("pointerup", () => ring.classList.remove("is-down"));
 })();
