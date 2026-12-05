@@ -3,9 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#06060a">
+<meta name="color-scheme" content="dark">
 <meta name="description" content="Explore DWI hardware projects, including The Bond Case. Visit the project on GitHub for published updates and documentation.">
 <title>Hardware — DWI</title>
+<script>document.documentElement.classList.add("js");try{if(sessionStorage.getItem("dwi-nav")){document.documentElement.classList.add("is-arriving");sessionStorage.removeItem("dwi-nav")}}catch(e){}setTimeout(function(){if(!window.__dwiFx)document.documentElement.classList.add("reveal-all")},2500)</script>
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="hardware.css">
 <script src="script.js" defer></script>
@@ -25,25 +27,76 @@
 </div>
 </header>
 <main id="main" class="hardware-page">
-<section class="container hardware-hero" aria-labelledby="hardware-title">
-  <p class="section-kicker">THE DWI HARDWARE COLLECTION</p>
-  <h1 id="hardware-title">Hardware<span class="headline-period">.</span></h1>
-  <p class="hero-copy">Explore our hardware projects and follow their progress.</p>
+<section class="container hardware-hero" aria-labelledby="hardware-title" data-scene="cube" data-scene-x="0.45" data-scene-scale="1">
+  <div class="hardware-hero-copy">
+    <div class="eyebrow" data-reveal><span class="pulse-dot" aria-hidden="true"></span> The DWI hardware collection</div>
+    <h1 id="hardware-title" data-split>Hardware<span class="headline-period">.</span></h1>
+    <p class="hero-copy" data-reveal style="--delay:.4s">Explore our hardware projects and follow their progress. Designed with the same care as our software, developed in the open.</p>
+    <div class="actions" data-reveal style="--delay:.55s"><a class="button button-primary" href="#projects-heading" data-magnetic>See projects <span aria-hidden="true">↓</span></a><a class="button button-secondary" href="https://github.com/DWI-INC">DWI-INC on GitHub <span aria-hidden="true">↗</span></a></div>
+  </div>
 </section>
-<section class="container hardware-projects" aria-labelledby="projects-heading">
-  <div class="section-heading"><div><p class="section-kicker">01 / PROJECTS</p><h2 id="projects-heading">Explore hardware</h2></div><p>Project updates and documentation, straight from DWI.</p></div>
+
+<section class="container hardware-projects" aria-labelledby="projects-heading" data-scene="ring" data-scene-x="-0.5" data-scene-scale="0.9" data-scene-alpha="0.5">
+  <div class="section-heading"><div><p class="section-kicker">01 / Projects</p><h2 id="projects-heading">Explore hardware<span class="headline-period">.</span></h2></div><p>Project updates and documentation, straight from DWI.</p></div>
   <article class="hardware-card" aria-labelledby="bond-case-title">
-    <div class="hardware-project-mark" aria-hidden="true"><span>DWI / HARDWARE</span><strong>BC<span class="brand-period">.</span></strong><span>THE BOND CASE</span></div>
+    <div class="hardware-project-mark" aria-hidden="true">
+      <span class="hardware-tag">DWI / Hardware</span>
+      <div class="case-stage">
+        <div class="case-3d">
+          <div class="case-face case-front"><strong>BC.</strong></div>
+          <div class="case-face case-back"></div>
+          <div class="case-face case-left"></div>
+          <div class="case-face case-right"></div>
+          <div class="case-face case-top"></div>
+          <div class="case-face case-bottom"></div>
+        </div>
+      </div>
+      <span class="hardware-tag">The Bond Case · Drag to rotate</span>
+    </div>
     <div class="hardware-project-copy">
-      <p class="section-kicker">DWI / HARDWARE PROJECT</p>
+      <p class="section-kicker">DWI / Hardware project</p>
       <h3 id="bond-case-title">The Bond Case</h3>
       <p>Find The Bond Case on GitHub. Follow the repository for project updates and documentation as they become available.</p>
+      <ul class="hardware-status">
+        <li><span class="status-dot is-active"></span>Repository published</li>
+        <li><span class="status-dot"></span>Design documentation</li>
+        <li><span class="status-dot"></span>Build guide &amp; release</li>
+      </ul>
       <p class="hardware-project-note">Project details coming soon.</p>
       <a class="button button-primary" href="https://github.com/DWI-INC/The-Bond-Case">View on GitHub <span aria-hidden="true">↗</span></a>
     </div>
   </article>
 </section>
 </main>
-<footer class="footer"><div class="container footer-inner"><div class="footer-brand">DWI<span class="brand-period">.</span><small>Independent software development</small></div><div class="footer-links"><a href="software.html">Software</a><a href="hardware.html">Hardware</a><a href="index.html#about">About</a><a href="mailto:hello@dwi-inc.net">Contact</a><a href="nutzungsbedingungen.html">Nutzungsbedingungen</a></div><p>© <span id="year">2026</span> DWI. All rights reserved.</p></div></footer>
+<footer class="footer"><div class="container"><p class="footer-giant" aria-hidden="true">DWI-INC</p></div><div class="container footer-inner"><div class="footer-brand">DWI<span class="brand-period">.</span><small>Independent software &amp; hardware development</small></div><div class="footer-links"><a href="software.html">Software</a><a href="hardware.html">Hardware</a><a href="index.html#open-source">Open Source</a><a href="index.html#about">About</a><a href="mailto:hello@dwi-inc.net">Contact</a><a href="nutzungsbedingungen.html">Nutzungsbedingungen</a></div><p>© <span id="year">2026</span> DWI-INC. All rights reserved.</p></div></footer>
+<script>
+// Drag to rotate the 3D case.
+(() => {
+  const stage = document.querySelector(".hardware-card .case-stage");
+  const box = stage && stage.querySelector(".case-3d");
+  if (!box) return;
+  let dragging = false, startX = 0, startY = 0, rx = -18, ry = 0;
+  stage.addEventListener("pointerdown", event => {
+    dragging = true; startX = event.clientX; startY = event.clientY;
+    const running = box.getAnimations ? box.getAnimations()[0] : null;
+    const angle = running && running.currentTime ? (running.currentTime / 16000 * 360) % 360 : 0;
+    ry = box.dataset.ry ? Number(box.dataset.ry) : angle;
+    rx = box.dataset.rx ? Number(box.dataset.rx) : -18;
+    box.style.animation = "none";
+    box.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+    stage.setPointerCapture(event.pointerId);
+  });
+  stage.addEventListener("pointermove", event => {
+    if (!dragging) return;
+    const nx = Math.max(-70, Math.min(70, rx - (event.clientY - startY) * 0.4));
+    const ny = ry + (event.clientX - startX) * 0.5;
+    box.style.transform = `rotateX(${nx}deg) rotateY(${ny}deg)`;
+    box.dataset.rx = nx; box.dataset.ry = ny;
+  });
+  const stop = () => { dragging = false; };
+  stage.addEventListener("pointerup", stop);
+  stage.addEventListener("pointercancel", stop);
+})();
+</script>
 </body>
 </html>

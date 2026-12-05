@@ -6,6 +6,17 @@ The directory labels Freo, SolidWork, and Melora under DWI; Quill, Times, LBrows
 
 Every card in the directory includes a Downloads menu with direct links to installer files.
 
+## Design and motion
+
+The site uses a dark, glass-style design shared by every page (`styles.css`). `script.js` adds the motion layer:
+
+- **3D particle scene:** a WebGL point cloud behind each page. It morphs between shapes as you scroll. The home page starts with a twisted ring based on the logo. Sections choose a shape with `data-scene="mobius|knot|galaxy|sphere|cube|helix|ring|wave"`, with optional `data-scene-x`, `data-scene-scale` and `data-scene-alpha`. Pages without these attributes get a default per page type.
+- **Page transitions:** cross-document view transitions where the browser supports them, otherwise a curtain wipe and a fade-in.
+- **Interaction:** 3D card tilt with glare, magnetic buttons, word-by-word headline reveals (`data-split`), scroll reveals (`data-reveal`), count-up stats (`data-count`), a scroll-lit philosophy statement, and animated catalog filtering.
+- **Hardware:** The Bond Case is a CSS 3D model you can drag to rotate.
+
+No libraries or web fonts are loaded, so there are no third-party requests. Without WebGL or JavaScript the pages stay fully readable, and `prefers-reduced-motion` turns the animations off.
+
 ## Nutzungsbedingungen
 
 `nutzungsbedingungen.html` displays the supplied terms and links to the downloadable source file, `nutzungsbedingungen.md`. Every page links to the terms in its footer. Before publishing, replace the legal name, postal address, and contact email placeholders in both files, and review the text against the actual services and licenses.

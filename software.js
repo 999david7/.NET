@@ -13,6 +13,17 @@
   const count = document.getElementById("directory-count");
   const empty = document.getElementById("directory-empty");
   const normalize = text => text.toLocaleLowerCase().trim();
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Give each card a stable name so filtering and sorting animate cards into place.
+  cards.forEach(card => {
+    card.style.viewTransitionName = `catalog-${card.dataset.order}`;
+    card.style.setProperty("view-transition-class", "catalog-item");
+  });
+  const animated = update => () => {
+    if (reduceMotion || !document.startViewTransition) { update(); return; }
+    document.startViewTransition(update);
+  };
 
   // Read platform availability from the actual download links so release updates
   // remain the source of truth, rather than maintaining a second platform list.
@@ -82,6 +93,7 @@
       ? `${visible} products`
       : `${visible} of ${products.length} products`;
     empty.hidden = visible !== 0;
+    document.dispatchEvent(new CustomEvent("dwi:catalog-updated"));
   }
 
   function resetFilters() {
@@ -94,17 +106,19 @@
   }
 
   search.addEventListener("input", updateProducts);
-  [...categories, brand, platform, sort].forEach(control => control.addEventListener("change", updateProducts));
-  document.getElementById("reset-filters").addEventListener("click", resetFilters);
+  [...categories, brand, platform, sort].forEach(control => control.addEventListener("change", animated(updateProducts)));
+  document.getElementById("reset-filters").addEventListener("click", animated(resetFilters));
   document.getElementById("empty-reset").addEventListener("click", () => {
-    resetFilters();
+    animated(resetFilters)();
     search.focus();
   });
   document.querySelectorAll("[data-collection]").forEach(button => {
     button.addEventListener("click", () => {
-      resetFilters();
-      brand.value = button.dataset.collection;
-      updateProducts();
+      animated(() => {
+        resetFilters();
+        brand.value = button.dataset.collection;
+        updateProducts();
+      })();
       document.getElementById("catalog-heading").scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start" });
       brand.focus({ preventScroll: true });
     });
