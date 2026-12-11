@@ -1,0 +1,23 @@
+{
+  "name": "primary",
+  "version": "1.0.0",
+  "description": "Open `index.html` in your browser. `software.html` presents all apps in a responsive product grid with search, category, collection, and operating-system filters, plus featured or alphabetical sorting. All 13 apps have a standalone product page in `Products/` with an overview, features, and downloads. Shared styles, scripts, assets, and installers stay in their existing locations. Freo, SolidWork, and Cloudy also have screenshots from their project documentation.",
+  "main": "home.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/999david7/.NET.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/999david7/.NET/issues"
+  },
+  "homepage": "https://github.com/999david7/.NET#readme",
+  "dependencies": {
+    "@vercel/analytics": "^2.0.1"
+  }
+}
