@@ -77,7 +77,7 @@ The static download updater uses the same repositories. When no release is publi
 
 ## About
 
-`about.html` describes the company: who DWI-INC (David Winkler International) is, who its software and hardware are for, who owns it, and what it stands for. It also shows how the three collections and their GitHub accounts fit together. The About tab in every header and footer links here; the home page's About section links to it too. Its styles are in the "ABOUT PAGE" section of `styles.css`.
+`about.html` describes the company: who DWI-INC (David Winkler International) is, who its software, hardware, and coffee recipes are for, who owns it, and what it stands for. It also shows how the three software collections, their GitHub accounts, and the coffee recipe brand Bean4U fit together. The About tab in every header and footer links here; the home page's About section links to it too. Its styles are in the "ABOUT PAGE" section of `styles.css`.
 
 ## Hardware
 
