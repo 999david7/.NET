@@ -2,7 +2,7 @@
 
 Open `index.html` in your browser. `software.html` presents all apps in a responsive product grid with search, category, collection, and operating-system filters, plus featured or alphabetical sorting. All 13 apps have a standalone product page in `Products/` with an overview, features, and downloads. Shared styles, scripts, assets, and installers stay in their existing locations. Freo, SolidWork, and Cloudy also have screenshots from their project documentation.
 
-The directory labels Freo, SolidWork, and Melora under DWI; Quill, Times, LBrowser, Keepy, Cloudy, Ghosty, and Calcium under Replace Big Tech Apps; and Wired Paper, Wired Grid, and Wired Slides under Wired Office. The sub-brand labels follow repository owners. The homepage shows four featured apps and links to the full directory.
+The directory labels Freo and SolidWork under DWI; Quill, Melora, Times, LBrowser, Keepy, Cloudy, Ghosty, and Calcium under Replace Big Tech Apps; and Wired Paper, Wired Grid, and Wired Slides under Wired Office. The labels mostly follow repository owners; Melora is listed under Replace Big Tech Apps although its repository is under 999david7. The homepage shows four featured apps and links to the full directory.
 
 Every card in the directory includes a Downloads menu with direct links to installer files.
 
