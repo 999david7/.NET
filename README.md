@@ -75,6 +75,10 @@ Freo's source and releases are at https://github.com/999david7/freo; SolidWork's
 
 The static download updater uses the same repositories. When no release is published, the pages link to the repository/releases instead of offering old installers. Rate limits, timeouts, or offline use preserve the static content; run `python3 scripts/update-downloads.py` to refresh that fallback after a release.
 
+## About
+
+`about.html` describes the company: who DWI-INC (David Winkler International) is, who its software and hardware are for, who owns it, and what it stands for. It also shows how the three collections and their GitHub accounts fit together. The About tab in every header and footer links here; the home page's About section links to it too. Its styles are in the "ABOUT PAGE" section of `styles.css`.
+
 ## Hardware
 
 `hardware.html` presents DWI hardware projects, starting with [The Bond Case](https://github.com/DWI-INC/The-Bond-Case). The shared header and footer link to Hardware from every page. `hardware.css` styles the responsive project listing. The repository was empty when added, so the page links to GitHub and marks project details as coming soon.
