@@ -3,7 +3,7 @@
 /* ==========================================================================
    DWI-INC — home page only
    1. First-visit intro (logo, counter, curtain)
-   2. Hero: a glossy, iridescent WebGL ribbon shaped like the DWI logo
+   2. Hero: a polished chrome WebGL ribbon shaped like the DWI logo
    3. Showcase: a pinned 3D cover-flow of every app, driven by scroll
    ========================================================================== */
 
@@ -114,7 +114,6 @@
       varying vec3 vNormal, vPos;
       varying vec2 vParam;
       uniform float uTime, uAlpha;
-      uniform vec3 uC1, uC2, uC3;
       void main() {
         vec3 n = normalize(vNormal);
         vec3 v = normalize(-vPos);
@@ -122,21 +121,22 @@
         float facing = max(dot(n, v), 0.0);
         float fres = pow(1.0 - facing, 2.2);
         float t = vParam.x;
-        vec3 brand = mix(uC1, uC2, 0.5 + 0.5 * sin(t * 6.2831 + uTime * 0.35));
-        brand = mix(brand, uC3, smoothstep(0.45, 1.0, fres));
-        float hue = fres * 1.1 + t * 0.8 + uTime * 0.04;
-        vec3 irid = 0.5 + 0.5 * cos(6.2831 * (vec3(0.0, 0.33, 0.67) + hue));
+        // Polished metal lit by a studio: reflect a few soft light boxes.
+        vec3 r = reflect(-v, n);
+        float sky = smoothstep(-0.35, 0.65, r.y);
+        float strip = smoothstep(0.30, 0.38, r.y) * (1.0 - smoothstep(0.52, 0.62, r.y));
+        float side = pow(max(r.x, 0.0), 10.0);
+        float rim = pow(max(-r.x, 0.0), 14.0);
+        vec3 env = vec3(0.035) + vec3(0.32) * sky + vec3(0.95) * strip + vec3(0.7) * side + vec3(0.35) * rim;
+        // A faint cool-to-warm tint keeps the chrome from looking flat grey.
+        vec3 tint = mix(vec3(0.86, 0.9, 1.0), vec3(1.0, 0.96, 0.9), 0.5 + 0.5 * sin(t * 6.2831 + uTime * 0.2));
+        vec3 col = env * tint * mix(0.55, 1.0, fres);
+        // Subtle thin-film sheen only at grazing angles.
+        vec3 film = 0.5 + 0.5 * cos(6.2831 * (vec3(0.0, 0.33, 0.67) + fres * 0.9 + t * 0.4));
+        col += film * pow(fres, 3.0) * 0.12;
         vec3 l1 = normalize(vec3(0.5, 0.8, 0.9));
-        vec3 l2 = normalize(vec3(-0.8, -0.4, 0.5));
-        float diffuse = max(dot(n, l1), 0.0);
-        float spec = pow(max(dot(reflect(-l1, n), v), 0.0), 60.0) * 1.4
-                   + pow(max(dot(reflect(-l2, n), v), 0.0), 18.0) * 0.35;
-        vec3 col = vec3(0.025, 0.025, 0.045);
-        col += brand * (0.18 + diffuse * 0.35);
-        col += mix(brand, irid, 0.45) * fres * 0.95;
-        col += vec3(spec);
-        // Thin bright edge along both rims.
-        col += brand * smoothstep(0.86, 1.0, abs(vParam.y)) * 0.5;
+        col += vec3(pow(max(dot(reflect(-l1, n), v), 0.0), 90.0)) * 0.9;
+        col += vec3(0.9) * smoothstep(0.9, 1.0, abs(vParam.y)) * 0.18;
         float alpha = smoothstep(0.0, 0.05, t) * smoothstep(1.0, 0.95, t) * uAlpha;
         gl_FragColor = vec4(col * alpha, alpha);
       }`;
@@ -174,9 +174,6 @@
 
     const u = name => gl.getUniformLocation(program, name);
     const uProj = u("uProj"), uView = u("uView"), uTime = u("uTime"), uAlpha = u("uAlpha");
-    gl.uniform3f(u("uC1"), 0.545, 0.424, 1);
-    gl.uniform3f(u("uC2"), 0.243, 0.878, 1);
-    gl.uniform3f(u("uC3"), 1, 0.541, 0.298);
     gl.enable(gl.DEPTH_TEST);
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);

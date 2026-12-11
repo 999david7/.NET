@@ -5,12 +5,12 @@
     align-items: center;
     padding-block: 90px 80px;
 }
-.hardware-hero-copy { max-width: 760px; }
+.hardware-hero-copy { max-width: 980px; }
 .hardware-hero h1 {
-    font-size: clamp(72px, 13vw, 200px);
+    font-size: clamp(64px, 11vw, 160px);
     line-height: .9;
-    letter-spacing: -.075em;
-    font-weight: 780;
+    letter-spacing: -.06em;
+    font-weight: 560;
     margin: 30px 0 26px;
 }
 
@@ -20,7 +20,7 @@
     letter-spacing: -.045em;
     line-height: 1.02;
     margin: 0;
-    font-weight: 700;
+    font-weight: 560;
 }
 
 .hardware-card {
@@ -30,9 +30,7 @@
     border: 1px solid var(--rule);
     border-radius: 32px;
     overflow: hidden;
-    background: rgba(12, 12, 19, .7);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    background: var(--surface);
 }
 
 .hardware-project-mark {
@@ -42,16 +40,15 @@
     gap: 20px;
     padding: 34px;
     background:
-        radial-gradient(500px 300px at 50% 60%, rgba(139, 108, 255, .28), transparent 70%),
-        linear-gradient(160deg, #13131f, #08080d);
+        radial-gradient(500px 320px at 50% 55%, rgba(255, 255, 255, .06), transparent 70%),
+        var(--bg-2);
     border-right: 1px solid var(--rule);
 }
 .hardware-project-mark .case-stage { cursor: grab; touch-action: none; min-height: 380px; }
 .hardware-project-mark .case-stage:active { cursor: grabbing; }
 .hardware-tag {
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: .16em;
+    font-size: 12px;
+    letter-spacing: .12em;
     text-transform: uppercase;
     color: var(--muted);
 }
@@ -93,10 +90,10 @@
     width: 9px;
     height: 9px;
     border-radius: 50%;
-    background: var(--bg-3);
+    background: var(--surface-3);
     box-shadow: 0 0 0 1px var(--rule-strong);
 }
-.status-dot.is-active { background: var(--cyan); box-shadow: 0 0 12px var(--cyan); animation: pulse 2.2s infinite; }
+.status-dot.is-active { background: #4ade80; box-shadow: 0 0 0 0 rgba(74, 222, 128, .45); animation: pulse 2.6s infinite; }
 
 @media (max-width: 900px) {
     .hardware-card { grid-template-columns: 1fr; }

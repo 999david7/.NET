@@ -8,17 +8,16 @@ Every card in the directory includes a Downloads menu with direct links to insta
 
 ## Design and motion
 
-The site uses a dark, glass-style design shared by every page (`styles.css`). `script.js` adds the motion layer:
+The site uses a restrained, monochrome design shared by every page (`styles.css`). Pages use near-black surfaces, hairline borders and white type. Color comes only from the app icons, and each product page takes a quiet accent from its icon.
 
-- **3D particle scene:** a WebGL point cloud behind each page. It morphs between shapes as you scroll. The home page starts with a twisted ring based on the logo. Sections choose a shape with `data-scene="mobius|knot|galaxy|sphere|cube|helix|ring|wave"`, with optional `data-scene-x`, `data-scene-scale` and `data-scene-alpha`. Pages without these attributes get a default per page type.
-- **Page transitions:** cross-document view transitions where the browser supports them, otherwise a curtain wipe and a fade-in.
-- **Interaction:** 3D card tilt with glare, magnetic buttons, word-by-word headline reveals (`data-split`), scroll reveals (`data-reveal`), count-up stats (`data-count`), a scroll-lit philosophy statement, and animated catalog filtering.
-- **Hardware:** The Bond Case is a CSS 3D model you can drag to rotate.
-- **Home page (`home.js`):** a short logo intro on the first visit of a session, a glossy, rainbow-sheen 3D ribbon of the logo in the hero (drag to spin), and a pinned 3D carousel of all 13 apps that you move through by scrolling. On narrow screens or with reduced motion, the carousel becomes a swipeable row.
-- **Product themes:** each product page takes its colors from its app icon (`body[data-product]` rules in `styles.css`). The particles, gradients and glows follow them.
-- **Cursor and labels:** a cursor ring grows over links and shows labels such as "View" and "Drag" (`data-cursor`). Small labels decode into place as they appear. The particles move away from the mouse.
+- **Type:** Inter for everything, plus Instrument Serif italic for emphasized words (wrap them in `<span class="serif">`). Both fonts are self-hosted in `assets/fonts/` under the SIL Open Font License (see `assets/fonts/LICENSE.txt`), so the site makes no requests to Google Fonts or any other font service.
+- **3D hero (`home.js`):** a polished chrome ribbon modeled on the logo, rendered with WebGL. Visitors can drag it to rotate it.
+- **App carousel (`home.js`):** on desktop, scrolling moves a 3D carousel of all 13 apps. On phones, or with reduced motion, it becomes a swipeable row.
+- **Particle scene (`script.js`):** a subtle field of monochrome particles that changes shape between sections. Sections choose the shape with `data-scene="mobius|knot|galaxy|sphere|cube|ring|helix|wave"`, with optional `data-scene-x`, `data-scene-scale` and `data-scene-alpha`. Product pages tint it through the `--tone-*` variables.
+- **Motion:** a short logo intro on the first visit of a session, word-by-word headline reveals (`data-split`), scroll reveals (`data-reveal`), a scroll-lit philosophy statement, a gentle card tilt, page transitions, and animated catalog filtering.
+- **Hardware:** The Bond Case is a CSS 3D model that visitors can drag to rotate.
 
-No libraries or web fonts are loaded, so there are no third-party requests. Without WebGL or JavaScript the pages stay fully readable, and `prefers-reduced-motion` turns the animations off.
+Without WebGL or JavaScript the pages stay fully readable, and `prefers-reduced-motion` turns the animations off.
 
 ## Nutzungsbedingungen
 

@@ -91,63 +91,22 @@ document.querySelectorAll("img[data-logo]").forEach(img => {
 })();
 
 /* --------------------------------------------------------------------------
-   Chrome: scroll progress, header state, nav hover indicator, cursor glow
+   Header state: solid once scrolled, tucks away while scrolling down
    -------------------------------------------------------------------------- */
 const header = document.querySelector(".site-header");
-const progress = document.createElement("div");
-progress.className = "scroll-progress";
-progress.setAttribute("aria-hidden", "true");
-document.body.prepend(progress);
-
 let lastScroll = window.scrollY;
 function onScrollChrome() {
   const y = window.scrollY;
-  const max = document.documentElement.scrollHeight - window.innerHeight;
-  progress.style.setProperty("--progress", max > 0 ? (y / max).toFixed(4) : 0);
   if (header) {
-    header.classList.toggle("is-scrolled", y > 20);
+    header.classList.toggle("is-scrolled", y > 12);
     const menuOpen = navigation?.classList.contains("open");
-    header.classList.toggle("is-hidden", !menuOpen && y > 400 && y > lastScroll + 4);
+    header.classList.toggle("is-hidden", !menuOpen && y > 500 && y > lastScroll + 4);
     if (y < lastScroll - 4) header.classList.remove("is-hidden");
   }
   lastScroll = y;
 }
 window.addEventListener("scroll", onScrollChrome, { passive: true });
 onScrollChrome();
-
-if (navigation && finePointer) {
-  const indicator = document.createElement("span");
-  indicator.className = "nav-indicator";
-  indicator.setAttribute("aria-hidden", "true");
-  navigation.prepend(indicator);
-  navigation.querySelectorAll("a").forEach(link => {
-    link.addEventListener("mouseenter", () => {
-      indicator.style.width = `${link.offsetWidth}px`;
-      indicator.style.transform = `translateX(${link.offsetLeft}px)`;
-    });
-  });
-}
-
-if (finePointer && !reduceMotion) {
-  const glow = document.createElement("div");
-  glow.className = "cursor-glow";
-  glow.setAttribute("aria-hidden", "true");
-  document.body.prepend(glow);
-  let gx = -999, gy = -999, tx = -999, ty = -999, running = false;
-  const follow = () => {
-    gx += (tx - gx) * 0.12;
-    gy += (ty - gy) * 0.12;
-    glow.style.setProperty("--cx", `${gx}px`);
-    glow.style.setProperty("--cy", `${gy}px`);
-    if (Math.abs(tx - gx) + Math.abs(ty - gy) > 0.5) requestAnimationFrame(follow);
-    else running = false;
-  };
-  window.addEventListener("pointermove", event => {
-    tx = event.clientX; ty = event.clientY;
-    if (gx === -999) { gx = tx; gy = ty; }
-    if (!running) { running = true; requestAnimationFrame(follow); }
-  }, { passive: true });
-}
 
 /* --------------------------------------------------------------------------
    Page transitions
@@ -207,8 +166,17 @@ function splitWords(element) {
         });
         child.replaceWith(fragment);
       } else if (child.nodeType === Node.ELEMENT_NODE && !child.classList.contains("split-word")) {
+        if (child.matches(".headline-period")) {
+          // Glue the period to the word before it so it can never wrap alone.
+          let previous = child.previousSibling;
+          while (previous && previous.nodeType === Node.ELEMENT_NODE && !previous.classList.contains("split-word")) previous = previous.lastElementChild;
+          if (previous && previous.nodeType === Node.ELEMENT_NODE && previous.firstElementChild) {
+            previous.firstElementChild.append(child);
+            return;
+          }
+        }
         if (child.matches(".headline-period, .brand-period, .gradient-text")) {
-          // Keep gradient spans intact but animate them as one word.
+          // Keep these spans intact and animate them as one word.
           const outer = document.createElement("span");
           outer.className = "split-word";
           child.replaceWith(outer);
@@ -291,7 +259,7 @@ if (finePointer && !reduceMotion) {
         const rect = card.getBoundingClientRect();
         const x = (event.clientX - rect.left) / rect.width;
         const y = (event.clientY - rect.top) / rect.height;
-        const strength = Math.max(3, Math.min(10, 2400 / Math.max(rect.width, rect.height)));
+        const strength = Math.max(1.5, Math.min(4, 1200 / Math.max(rect.width, rect.height)));
         card.classList.add("is-tilting");
         card.style.setProperty("--ry", `${(x - 0.5) * strength}deg`);
         card.style.setProperty("--rx", `${(0.5 - y) * strength}deg`);
@@ -305,18 +273,6 @@ if (finePointer && !reduceMotion) {
       card.style.setProperty("--rx", "0deg");
       card.style.setProperty("--ry", "0deg");
     });
-  });
-
-  // Magnetic buttons
-  document.querySelectorAll("[data-magnetic]").forEach(button => {
-    button.classList.add("magnetic");
-    button.addEventListener("pointermove", event => {
-      const rect = button.getBoundingClientRect();
-      const x = event.clientX - rect.left - rect.width / 2;
-      const y = event.clientY - rect.top - rect.height / 2;
-      button.style.transform = `translate(${x * 0.25}px, ${y * 0.35}px)`;
-    });
-    button.addEventListener("pointerleave", () => { button.style.transform = ""; });
   });
 }
 
@@ -402,7 +358,7 @@ if (finePointer && !reduceMotion) {
   document.body.prepend(canvas);
 
   const mobile = window.innerWidth < 760;
-  const COUNT = mobile ? 1500 : 2800;
+  const COUNT = mobile ? 1100 : 2000;
   const TAU = Math.PI * 2;
 
   // Deterministic random so shapes are stable between page loads.
@@ -544,7 +500,7 @@ if (finePointer && !reduceMotion) {
       vec2 diff = pos - uMouse;
       diff.x *= uAspect;
       float dist = length(diff);
-      float field = exp(-dist * dist * 9.0) * uPush;
+      float field = exp(-dist * dist * 12.0) * uPush * 0.7;
       pos += (diff / max(dist, 0.0001)) * field * vec2(1.0 / uAspect, 1.0) * 0.16;
       vGlow = field;
       gl_Position = vec4(pos, 0.0, 1.0);
@@ -616,7 +572,7 @@ if (finePointer && !reduceMotion) {
     return [0, 2, 4].map(index => parseInt(hex.slice(index, index + 2), 16) / 255);
   };
   const styles = getComputedStyle(document.body);
-  [["uC1", "--violet", [0.545, 0.424, 1]], ["uC2", "--cyan", [0.243, 0.878, 1]], ["uC3", "--amber", [1, 0.541, 0.298]]]
+  [["uC1", "--tone-1", [0.9, 0.9, 0.91]], ["uC2", "--tone-2", [1, 1, 1]], ["uC3", "--tone-3", [0.63, 0.63, 0.67]]]
     .forEach(([name, variable, fallback]) => gl.uniform3fv(u(name), parseColor(styles.getPropertyValue(variable)) || fallback));
   let mouseX = 9, mouseY = 9, push = 0, pushTarget = 0;
   window.addEventListener("pointermove", event => {
@@ -686,9 +642,9 @@ if (finePointer && !reduceMotion) {
     gl.uniform1f(uAspect, width / height);
     gl.uniform1f(uScale, state.scale * (mobileShift ? 0.7 : 1) * Math.min(1.25, Math.max(0.7, height / 900)));
     gl.uniform1f(uTime, time / 1000);
-    gl.uniform1f(uSize, (mobile ? 5 : 6.5) * dpr);
+    gl.uniform1f(uSize, (mobile ? 3.6 : 4.4) * dpr);
     gl.uniform1f(uWave, state.wave);
-    gl.uniform1f(uAlpha, state.alpha * (mobileShift ? 0.55 : 1));
+    gl.uniform1f(uAlpha, state.alpha * 0.55 * (mobileShift ? 0.6 : 1));
     gl.uniform2f(uMouse, mouseX, mouseY);
     gl.uniform1f(uPush, push);
     gl.drawArrays(gl.POINTS, 0, COUNT);
@@ -755,73 +711,4 @@ if (finePointer && !reduceMotion) {
     if (document.hidden) { running = false; return; }
     if (!running) { running = true; last = performance.now(); requestAnimationFrame(frame); }
   });
-})();
-
-/* --------------------------------------------------------------------------
-   Text decode effect for small labels as they scroll into view
-   -------------------------------------------------------------------------- */
-(() => {
-  if (reduceMotion || !("IntersectionObserver" in window)) return;
-  const glyphs = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/#*+<>";
-  const labels = [...document.querySelectorAll(".section-kicker, .catalog-eyebrow, .product-meta, .collection-num, .show-cat")]
-    .filter(element => element.children.length === 0 && element.textContent.trim().length < 60);
-  const decode = element => {
-    const final = element.textContent;
-    element.setAttribute("aria-label", final);
-    const start = performance.now();
-    const duration = 700 + final.length * 18;
-    const frame = now => {
-      const t = Math.min(1, (now - start) / duration);
-      const settled = Math.floor(t * final.length);
-      element.textContent = [...final].map((char, index) => {
-        if (index < settled || char === " " || char === "/" || char === "·") return char;
-        return glyphs[(Math.random() * glyphs.length) | 0];
-      }).join("");
-      if (t < 1) requestAnimationFrame(frame);
-      else { element.textContent = final; element.removeAttribute("aria-label"); }
-    };
-    requestAnimationFrame(frame);
-  };
-  const observer = new IntersectionObserver(entries => entries.forEach(entry => {
-    if (!entry.isIntersecting) return;
-    observer.unobserve(entry.target);
-    decode(entry.target);
-  }), { threshold: 1 });
-  whenReady(() => labels.forEach(label => observer.observe(label)));
-})();
-
-/* --------------------------------------------------------------------------
-   Cursor ring: grows over anything clickable, shows a label on cards
-   -------------------------------------------------------------------------- */
-(() => {
-  if (!finePointer || reduceMotion) return;
-  const ring = document.createElement("div");
-  ring.className = "cursor-ring";
-  ring.setAttribute("aria-hidden", "true");
-  ring.innerHTML = "<span></span>";
-  document.body.append(ring);
-  const label = ring.firstElementChild;
-  let x = -100, y = -100, rx = -100, ry = -100, moving = false;
-  const follow = () => {
-    rx += (x - rx) * 0.2;
-    ry += (y - ry) * 0.2;
-    ring.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
-    if (Math.abs(x - rx) + Math.abs(y - ry) > 0.3) requestAnimationFrame(follow);
-    else moving = false;
-  };
-  window.addEventListener("pointermove", event => {
-    if (event.pointerType !== "mouse") return;
-    x = event.clientX; y = event.clientY;
-    if (rx === -100) { rx = x; ry = y; }
-    ring.classList.add("is-visible");
-    const target = event.target.closest?.("[data-cursor], a, button, summary, label, select, input");
-    const text = target?.closest("[data-cursor]")?.dataset.cursor || "";
-    ring.classList.toggle("is-hover", Boolean(target) && !text);
-    ring.classList.toggle("has-label", Boolean(text));
-    if (text && label.textContent !== text) label.textContent = text;
-    if (!moving) { moving = true; requestAnimationFrame(follow); }
-  }, { passive: true });
-  document.addEventListener("pointerleave", () => ring.classList.remove("is-visible"));
-  window.addEventListener("pointerdown", () => ring.classList.add("is-down"));
-  window.addEventListener("pointerup", () => ring.classList.remove("is-down"));
 })();
