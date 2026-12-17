@@ -21,7 +21,7 @@ Without WebGL or JavaScript the pages stay fully readable, and `prefers-reduced-
 
 ## Nutzungsbedingungen
 
-`nutzungsbedingungen.html` displays the supplied terms and links to the downloadable source file, `nutzungsbedingungen.md`. Every page links to the terms in its footer. Before publishing, replace the legal name, postal address, and contact email placeholders in both files, and review the text against the actual services and licenses.
+`nutzungsbedingungen.html` displays the supplied terms and links to the downloadable source file, `nutzungsbedingungen.md`. Every page links to the terms in its footer. Keep both versions in sync. Before publishing, verify the operator disclosures, privacy information, permissions for a minor and the legal requirements for any public offer of commissioned work in Austria.
 
 ## Official app logos
 

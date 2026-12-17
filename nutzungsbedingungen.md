@@ -1,130 +1,73 @@
-# DWI — Nutzungsbedingungen und Haftungshinweise
+# Nutzungsbedingungen und Haftungshinweise
 
-**Für die Website dwi-inc.net und die darüber bereitgestellte Open-Source-Software**
+**DWI · Version 2.0 · Stand 17. Dezember 2026**
 
-**Version:** 1.0  
-**Stand:** 20. November 2026
+Diese Hinweise betreffen [dwi-inc.net](https://dwi-inc.net/), die dort kostenlos angebotenen Programme und die vorgestellten Hardwareprojekte. Für den Programmcode gilt die Lizenz der jeweiligen Version. Für technische Arbeiten sind die Sicherheitshinweise in § 5 besonders wichtig.
 
-## § 1 — Anbieter und Geltungsbereich
+## § 1 – Wer hinter DWI steht
 
-DWI ist die Projekt- und Veröffentlichungsbezeichnung für die Entwicklung und Bereitstellung von Softwareanwendungen.
+**Projektbetreiber und Medieninhaber** ist David Winkler, Innsbruck, Österreich. Kontakt per E-Mail an [hello@dwi-inc.net](mailto:hello@dwi-inc.net).
 
-Verantwortlicher Anbieter:
+DWI, DWI-INC und David Winkler International sind Bezeichnungen für mein persönliches Entwicklungsprojekt. Die Bezeichnung „INC“ steht hier für keine eingetragene Gesellschaft. Die Website informiert über meine Software, Hardwareentwürfe und deren Entwicklung.
 
-**[Vollständiger rechtlicher Name bzw. eingetragene Firma]**  
-**[Ladungsfähige Anschrift]**  
-**[Kontakt-E-Mail-Adresse]**
+Ich bin minderjährig. Für rechtsgeschäftliche Verpflichtungen gelten die gesetzlichen Regeln über meine Geschäftsfähigkeit und Vertretung. Wo eine Zustimmung meiner gesetzlichen Vertretung oder eine gerichtliche Genehmigung erforderlich ist, ersetzt die Veröffentlichung auf dieser Website diese Zustimmung oder Genehmigung nicht.
 
-Diese Hinweise betreffen die Website dwi-inc.net sowie die dort veröffentlichten kostenlosen Softwareanwendungen, insbesondere Freo, SolidWork, Quill und weitere Projekte, soweit keine abweichenden Bedingungen angegeben sind.
+## § 2 – Kostenlose Downloads und Projektanfragen
 
-Für einzelne Softwareprojekte gelten vorrangig die jeweils zugehörigen Open-Source-Lizenzen. Zwingende gesetzliche Rechte bleiben unberührt.
+Die hier angebotenen Programme können kostenlos heruntergeladen werden. Durch den Besuch der Website oder einen solchen Download entstehen weder Zahlungspflichten noch ein Abonnement. Ein Download umfasst keine individuelle Anpassung, Einrichtung oder laufende Betreuung.
 
-## § 2 — Bereitstellung der Software
+Beschreibungen möglicher künftiger Produkte, Preise oder Abonnements dienen der Information. Über diese Website können derzeit keine kostenpflichtigen Produkte oder Abonnements bestellt werden.
 
-Die Software wird grundsätzlich kostenlos und im jeweils veröffentlichten Entwicklungsstand bereitgestellt.
+Eine Anfrage per E-Mail ist noch keine Auftragsannahme. Für individuelle Projekte sind insbesondere Umfang, Termine, eine etwaige Vergütung, Nutzungsrechte und die Erlaubnis zur Veröffentlichung gesondert zu klären. Die Zustimmung zur Veröffentlichung fremder Inhalte ergibt sich nicht schon daraus, dass jemand sie mir schickt.
 
-Die Anwendungen können Fehler, Sicherheitslücken, unvollständige Funktionen und technische Einschränkungen enthalten.
+## § 3 – Bereitstellung, Gewährleistung und Haftung
 
-Soweit gesetzlich zulässig, übernimmt der Anbieter keine vertragliche Gewähr dafür, dass die Software:
+Maßgeblich sind die Angaben zur jeweiligen Programmversion und die wirksam vereinbarten Eigenschaften. Eine Vorschau kann eine andere Version oder ein anderes Betriebssystem zeigen. Eine angekündigte Funktion ist nicht zwangsläufig im aktuellen Download enthalten.
 
-- jederzeit verfügbar, fehlerfrei oder unterbrechungsfrei funktioniert;
-- mit sämtlichen Geräten, Betriebssystemen oder Drittanwendungen kompatibel ist;
-- für einen bestimmten individuellen Einsatzzweck geeignet ist;
-- sämtliche Anforderungen an Sicherheit, Zuverlässigkeit oder Genauigkeit erfüllt.
+Ich übernehme mit diesen Hinweisen keine zusätzliche Garantie für Fehlerfreiheit, ununterbrochene Verfügbarkeit oder die Eignung für einen bestimmten Einsatz. Gesetzliche Gewährleistungsrechte und verbindliche Zusagen bleiben bestehen.
 
-Gesetzlich zwingende Gewährleistungsrechte bleiben unberührt.
+**Für Schäden gelten die gesetzlichen Haftungsregeln.** Diese Hinweise schließen insbesondere die Haftung für Personenschäden, Vorsatz oder grobe Fahrlässigkeit nicht aus. Zwingende Ansprüche aus Produkthaftung und Verbraucherschutz bleiben unberührt. Die nachfolgenden Sicherheitsempfehlungen bewirken keinen Verzicht auf Ansprüche und keine Umkehr der Beweislast.
 
-## § 3 — Haftungsbeschränkung
+## § 4 – Installation, Updates und Schutz deiner Dateien
 
-Die Haftung des Anbieters richtet sich nach den anwendbaren gesetzlichen Vorschriften.
+Prüfe vor der Installation, ob die Datei zum Betriebssystem und zur Prozessorarchitektur passt. Verwende die auf der Produktseite verlinkten Quellen. Wenn dein System eine unbekannte Herkunft, eine ungültige Signatur oder eine mögliche Schadsoftware meldet, brich die Installation ab und kläre die Ursache. Deaktiviere dafür keine Schutzfunktionen.
 
-Soweit gesetzlich zulässig und im Einzelfall wirksam vereinbar, wird die Haftung für Schäden ausgeschlossen, die lediglich durch leichte Fahrlässigkeit verursacht wurden.
+Lege vor Updates und vor der Bearbeitung wichtiger Dateien eine getrennte, wiederherstellbare Sicherung an. Teste neue Versionen mit Kopien. Beim Öffnen, Konvertieren oder Exportieren können beispielsweise Formeln, Formatierungen, Maße oder einzelne Objekte verändert werden oder verloren gehen. Prüfe das Ergebnis, bevor du das Original ersetzt.
 
-Dies gilt nicht, soweit ein solcher Ausschluss gesetzlich unzulässig ist, insbesondere bei Personenschäden, bei der Verletzung wesentlicher vertraglicher Pflichten oder aufgrund zwingender verbraucherschutzrechtlicher Vorschriften.
+## § 5 – CAD, Berechnungen und Hardware
 
-Eine Haftung für vorsätzliches oder grob fahrlässiges Verhalten sowie eine zwingende gesetzliche Produkthaftung werden durch diese Bestimmungen nicht ausgeschlossen oder eingeschränkt.
+**SolidWork und Freo** unterstützen die Konstruktion. Ein Modell, eine Simulation oder ein erfolgreicher Export ist für sich allein kein Nachweis von Sicherheit, Tragfähigkeit, Normkonformität oder Fertigungsreife.
 
-Ein weitergehender Haftungsausschluss gilt nur, soweit er nach dem jeweils anwendbaren Recht zulässig und wirksam ist.
+- Prüfe vor der Fertigung insbesondere Einheiten, Maßstab, Toleranzen, Werkstoffe, Lastannahmen und die exportierten Daten unabhängig vom ursprünglichen Modell.
+- Lass sicherheitsrelevante Ergebnisse von einer dafür qualifizierten Fachperson beurteilen. Verwende ungeprüfte Ergebnisse nicht zur Steuerung von Maschinen oder für Entscheidungen, bei denen ein Fehler Menschen gefährden kann.
+- Prüfe vor dem Nachbau eines Hardwareentwurfs unter anderem Stromversorgung, Wärmeentwicklung und mechanische Belastung. Überlasse Arbeiten an Netzspannung qualifizierten Fachkräften.
 
-## § 4 — Datensicherheit und Datensicherung
+**The Bond Case** ist ein Konzept. Die 3D-Ansicht veranschaulicht die Idee und ist keine geprüfte Bauanleitung. Über diese Website werden weder der Koffer noch Filme angeboten. Eine Lizenz für Konstruktionsdateien umfasst keine Rechte an Filmen, Musik, Marken oder anderen fremden Inhalten.
 
-Softwarefehler können unter anderem zur Beschädigung, Veränderung oder zum Verlust von Dateien und Daten führen.
+## § 6 – Softwarelizenzen und Rechte Dritter
 
-Nutzern wird empfohlen, vor der Installation, Aktualisierung oder Verwendung der Software geeignete Datensicherungen anzulegen und wichtige Arbeitsergebnisse regelmäßig zu überprüfen.
+Für Nutzung, Änderung und Weitergabe der Software ist der Lizenztext maßgeblich, der zur jeweiligen Veröffentlichung gehört. Beachte auch die Lizenz- und Urheberrechtshinweise der enthaltenen Bibliotheken und sonstigen Komponenten. Bei fehlenden oder widersprüchlichen Angaben kannst du die konkrete Version über die Kontaktadresse in § 1 melden.
 
-Insbesondere sollten wichtige Daten nicht ausschließlich in einer einzelnen Anwendung oder auf einem einzigen Speichermedium aufbewahrt werden.
+Diese Hinweise schränken Rechte aus einer Open-Source-Lizenz nicht ein. Gewährleistungs- und Haftungsregelungen einer Lizenz gelten nach Maßgabe des anwendbaren Rechts. Zwingendes Recht geht vor.
 
-Diese Hinweise begründen keine Einschränkung gesetzlich zwingender Haftungsansprüche.
+Prüfe bei Bildern, Logos, Texten, Schriftarten und Hardwaredateien, welche Rechte dafür jeweils eingeräumt werden. Die Lizenz eines Programms erstreckt sich nicht automatisch auf sämtliche Inhalte der Website. Gesetzliche Nutzungsbefugnisse bleiben bestehen.
 
-## § 5 — Technische Berechnungen und sicherheitskritische Anwendungen
+## § 7 – Veröffentlichungen, Support und Sicherheitsmeldungen
 
-Einzelne DWI-Anwendungen, insbesondere Freo und SolidWork, können Funktionen zur technischen Konstruktion, geometrischen Modellierung, Simulation, Berechnung und Erstellung von Fertigungsdaten enthalten.
+Für freiwillige Weiterentwicklungen gibt es keinen festen Veröffentlichungsplan. Eine neue Version kann andere Systemanforderungen oder Dateiformate haben. Mit dem kostenlosen Download sage ich keine bestimmten neuen Funktionen, persönlichen Support oder feste Reaktionszeiten zu. Gesetzliche und ausdrücklich übernommene Pflichten, insbesondere zu notwendigen Aktualisierungen, bleiben bestehen.
 
-Ergebnisse solcher Anwendungen können unvollständig, ungenau oder fehlerhaft sein.
+Melde vermutete Sicherheitslücken bitte zunächst vertraulich an [hello@dwi-inc.net](mailto:hello@dwi-inc.net). Nenne möglichst das Programm, die Version, das Betriebssystem und die beobachtete Auswirkung. Schicke keine Passwörter, Zugangsschlüssel oder vertraulichen Projektdateien. Veröffentliche sensible Details bitte nicht in einem öffentlichen Fehlerbericht.
 
-Vor der Verwendung für Fertigungsprozesse, konstruktive Entscheidungen, statische Nachweise oder sicherheitsrelevante Zwecke müssen die Ergebnisse durch geeignete unabhängige Prüfungen und, soweit erforderlich, entsprechend qualifizierte Fachpersonen überprüft werden.
+## § 8 – Externe Dienste und Datenübertragung
 
-Die bloße Verfügbarkeit einer Funktion stellt keine Zusicherung dar, dass diese Funktion für sicherheitskritische oder normgebundene Anwendungen validiert oder zertifiziert ist.
+Die Website enthält Links zu externen Diensten. Für deren Inhalte und Funktionen gelten die Bedingungen der jeweiligen Betreiber. Eigene gesetzliche Pflichten im Umgang mit verlinkten Inhalten bleiben bestehen.
 
-Zwingende gesetzliche Pflichten und Haftungsbestimmungen bleiben davon unberührt.
+Auf der Softwareübersicht und den Produktseiten von Freo und SolidWork fragt der Browser beim Laden aktuelle Versionsinformationen direkt bei GitHub ab. Dabei erhält GitHub technisch bedingt unter anderem die IP-Adresse. Auch ein Download über GitHub stellt eine Verbindung zu diesem Dienst her. Weitere Informationen enthält die [Datenschutzerklärung von GitHub](https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement).
 
-## § 6 — Open-Source-Lizenzen und Urheberrechte
+Angaben zur Offline-Nutzung einzelner Apps beziehen sich auf deren Funktionen. Für den Aufruf von Websites oder das Abrufen aktueller Wetterdaten ist eine Verbindung zu den jeweiligen Diensten erforderlich. Diese Hinweise ersetzen keine vollständige Datenschutzinformation für die Website.
 
-Die Nutzungs-, Vervielfältigungs-, Änderungs- und Weitergaberechte an den Softwareanwendungen ergeben sich aus den jeweils veröffentlichten Lizenztexten.
+## § 9 – Anwendbares Recht und Änderungen
 
-Für Freo und SolidWork gilt die im jeweiligen offiziellen Repository veröffentlichte MIT-Lizenz.
+Welches Recht gilt und welches Gericht zuständig ist, bestimmen die anwendbaren gesetzlichen Vorschriften. Diese Hinweise legen keinen ausschließlichen Gerichtsstand fest und entziehen Verbraucherinnen und Verbrauchern keinen zwingenden Schutz.
 
-Für andere Softwareprojekte ist die jeweilige projektbezogene Lizenz maßgeblich.
-
-Soweit die anwendbare Open-Source-Lizenz Gewährleistungs- oder Haftungsausschlüsse vorsieht, gelten diese im rechtlich zulässigen Umfang.
-
-Diese Website-Hinweise verändern oder beschränken keine Rechte, die Nutzern durch eine gültige Open-Source-Lizenz eingeräumt werden.
-
-Rechte Dritter, insbesondere an verwendeten Bibliotheken, Grafiken, Schriftarten und sonstigen Komponenten, bleiben unberührt.
-
-## § 7 — Website, Downloads und externe Inhalte
-
-Der Anbieter bemüht sich um die Richtigkeit und Aktualität der veröffentlichten Informationen.
-
-Eine bestimmte Verfügbarkeit der Website, der Downloadangebote oder freiwilliger Dienstleistungen wird nicht zugesichert.
-
-Die Website kann auf externe Plattformen, beispielsweise GitHub, verweisen. Für diese Angebote sind die jeweiligen Betreiber verantwortlich.
-
-Der Anbieter macht sich fremde Inhalte durch eine bloße Verlinkung nicht automatisch zu eigen. Gesetzliche Prüf-, Entfernungs- und sonstige Handlungspflichten bleiben unberührt.
-
-## § 8 — Updates, Support und Projektfortführung
-
-Soweit nicht ausdrücklich gesondert vereinbart, besteht keine vertragliche Verpflichtung zur Bereitstellung bestimmter neuer Funktionen, individueller Unterstützung oder einer unbegrenzten Projektfortführung.
-
-Softwareprojekte können weiterentwickelt, verändert oder eingestellt werden.
-
-Zwingende gesetzliche Verpflichtungen, insbesondere hinsichtlich vereinbarter Leistungen, Sicherheitsanforderungen und gegebenenfalls erforderlicher Aktualisierungen, bleiben unberührt.
-
-## § 9 — Datenschutz
-
-Informationen über die Verarbeitung personenbezogener Daten werden in einer gesonderten Datenschutzerklärung veröffentlicht.
-
-Diese hat insbesondere die tatsächlich verwendeten Hosting-, Analyse-, Kommunikations- und sonstigen Datenverarbeitungsdienste zu berücksichtigen.
-
-Die vorliegenden Nutzungs- und Haftungshinweise ersetzen keine Datenschutzerklärung.
-
-## § 10 — Anwendbares Recht und gesetzliche Rechte
-
-Soweit rechtlich zulässig und wirksam vereinbart, findet österreichisches Recht Anwendung.
-
-Zwingende Verbraucherschutzvorschriften des Staates, in dem ein Verbraucher seinen gewöhnlichen Aufenthalt hat, bleiben unberührt.
-
-Aus diesen Hinweisen ergibt sich keine Beschränkung gesetzlich zwingender Ansprüche oder gesetzlicher Gerichtsstände.
-
-## § 11 — Schlussbestimmungen
-
-Sollten einzelne Bestimmungen dieser Hinweise unwirksam sein oder werden, richtet sich die Rechtsfolge nach den geltenden gesetzlichen Bestimmungen. Die übrigen Bestimmungen bleiben davon unberührt, soweit rechtlich zulässig.
-
-Diese Hinweise können für künftige Veröffentlichungen angepasst werden. Bereits eingeräumte Rechte aus bestehenden Open-Source-Lizenzen werden dadurch nicht nachträglich eingeschränkt.
-
----
-
-**DWI — Open-Source Software Projects**  
-Website: https://dwi-inc.net
-
-**Dokumentversion 1.0 — 20. November 2026**
+Änderungen werden mit einem neuen Versionsstand veröffentlicht. Sie ändern bestehende Vereinbarungen und bereits eingeräumte Lizenzrechte nicht rückwirkend. Die aktuelle Fassung kann auf der Website als Textdatei gespeichert werden.
