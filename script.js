@@ -10,15 +10,6 @@
 
 window.__dwiFx = true;
 
-// Run once the first-visit intro (home page) has finished, or right away.
-function whenReady(callback) {
-  if (!document.documentElement.classList.contains("show-intro")) { callback(); return; }
-  let done = false;
-  const run = () => { if (!done) { done = true; callback(); } };
-  document.addEventListener("dwi:intro-done", run, { once: true });
-  setTimeout(run, 5000);
-}
-
 const root = document.documentElement;
 root.classList.add("js");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -207,7 +198,6 @@ document.querySelectorAll("[data-split]").forEach(element => {
   const auto = [
     ".section-heading", ".product-card", ".feature", ".release-list", ".other-item",
     ".product-preview figure", ".download-section h2", ".download-lead", ".related-section h2",
-    ".catalog-card", ".collection-card", ".catalog-section-heading", ".hardware-card",
     ".legal-content > h2"
   ].join(",");
   document.querySelectorAll(auto).forEach(element => {
@@ -237,7 +227,7 @@ document.querySelectorAll("[data-split]").forEach(element => {
       observer.unobserve(entry.target);
     });
   }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
-  whenReady(() => items.forEach(element => observer.observe(element)));
+  items.forEach(element => observer.observe(element));
   // Catalog filtering can un-hide cards that were never observed while hidden.
   document.addEventListener("dwi:catalog-updated", () => items.forEach(element => {
     if (!element.hidden && element.getBoundingClientRect().top < window.innerHeight) element.classList.add("is-in");
@@ -248,7 +238,7 @@ document.querySelectorAll("[data-split]").forEach(element => {
    3D tilt with moving glare
    -------------------------------------------------------------------------- */
 if (finePointer && !reduceMotion) {
-  const tiltTargets = ".product-card, .feature, .other-item, .catalog-card, .collection-panel, .principle, .collection-card, [data-tilt]";
+  const tiltTargets = ".product-card, .other-item, [data-tilt]";
   document.querySelectorAll(tiltTargets).forEach(card => {
     card.classList.add("tilt");
     let frame = 0;
@@ -339,7 +329,7 @@ if (finePointer && !reduceMotion) {
   const observer = new IntersectionObserver(entries => entries.forEach(entry => {
     if (entry.isIntersecting) { run(entry.target); observer.unobserve(entry.target); }
   }), { threshold: 0.6 });
-  whenReady(() => counters.forEach(element => observer.observe(element)));
+  counters.forEach(element => observer.observe(element));
 })();
 
 /* --------------------------------------------------------------------------

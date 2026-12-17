@@ -1,108 +1,45 @@
-/* Hardware page */
-.hardware-hero {
-    min-height: 78vh;
-    display: flex;
-    align-items: center;
-    padding-block: 90px 80px;
-}
-.hardware-hero-copy { max-width: 980px; }
-.hardware-hero h1 {
-    font-size: clamp(64px, 11vw, 160px);
-    line-height: .9;
-    letter-spacing: -.06em;
-    font-weight: 560;
-    margin: 30px 0 26px;
-}
-
-.hardware-projects { padding-bottom: 140px; }
-.hardware-projects h2 {
-    font-size: clamp(38px, 5vw, 72px);
-    letter-spacing: -.045em;
-    line-height: 1.02;
-    margin: 0;
-    font-weight: 560;
-}
-
 .hardware-card {
-    position: relative;
     display: grid;
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-    border: 1px solid var(--rule);
-    border-radius: 32px;
-    overflow: hidden;
-    background: var(--surface);
-}
-
-.hardware-project-mark {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 20px;
-    padding: 34px;
-    background:
-        radial-gradient(500px 320px at 50% 55%, rgba(255, 255, 255, .06), transparent 70%),
-        var(--bg-2);
-    border-right: 1px solid var(--rule);
-}
-.hardware-project-mark .case-stage { cursor: grab; touch-action: none; min-height: 380px; }
-.hardware-project-mark .case-stage:active { cursor: grabbing; }
-.hardware-tag {
-    font-size: 12px;
-    letter-spacing: .12em;
-    text-transform: uppercase;
-    color: var(--muted);
-}
-
-.hardware-project-copy { padding: 56px 52px; align-self: center; }
-.hardware-project-copy h3 {
-    margin: 6px 0 18px;
-    font-size: clamp(38px, 4.4vw, 64px);
-    letter-spacing: -.05em;
-    line-height: 1;
-}
-.hardware-project-copy > p:not(.section-kicker) {
-    color: var(--ink-2);
-    font-size: 17px;
-    line-height: 1.75;
-}
-.hardware-project-copy .hardware-project-note { color: var(--muted); font-size: 14px; margin-bottom: 30px; }
-
-.hardware-status {
-    list-style: none;
-    padding: 0;
-    margin: 28px 0;
-    display: grid;
-    gap: 14px;
-    border-left: 1px solid var(--rule-strong);
-}
-.hardware-status li {
-    position: relative;
-    display: flex;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
     align-items: center;
-    gap: 14px;
-    padding-left: 22px;
-    font-size: 15px;
-    color: var(--ink-2);
+    gap: 6vw;
+    min-height: calc(100svh - 72px);
+    padding-block: 72px;
 }
-.status-dot {
-    position: absolute;
-    left: -5px;
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: var(--surface-3);
-    box-shadow: 0 0 0 1px var(--rule-strong);
+.hardware-copy h1 {
+    font-size: clamp(58px, 7.5vw, 110px);
+    font-weight: 540;
+    letter-spacing: -.06em;
+    line-height: .96;
+    text-wrap: balance;
+    margin: 0 0 32px;
 }
-.status-dot.is-active { background: #4ade80; box-shadow: 0 0 0 0 rgba(74, 222, 128, .45); animation: pulse 2.6s infinite; }
-
-@media (max-width: 900px) {
-    .hardware-card { grid-template-columns: 1fr; }
-    .hardware-project-mark { border-right: 0; border-bottom: 1px solid var(--rule); }
+.hardware-copy dl { margin: 0; max-width: 440px; font-size: 15px; }
+.hardware-copy dl div, .hardware-model figcaption {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding-block: 16px;
+    border-top: 1px solid var(--rule-strong);
 }
-@media (max-width: 700px) {
-    .hardware-hero { min-height: 0; padding-block: 70px 40px; }
-    .hardware-project-mark { padding: 24px; }
-    .hardware-project-mark .case-stage { min-height: 300px; }
-    .hardware-project-copy { padding: 30px 24px; }
-    .hardware-projects { padding-bottom: 80px; }
+.hardware-copy dd { margin: 0; color: var(--muted); text-align: right; }
+.hardware-model { margin: 0; }
+.hardware-model .case-stage {
+    cursor: grab;
+    touch-action: none;
+    background:
+        radial-gradient(ellipse at center, #889bb723, transparent 70%),
+        radial-gradient(#ffffff24 .8px, transparent 1px) center / 20px 20px;
+}
+.hardware-model .case-stage:active { cursor: grabbing; }
+.hardware-model figcaption { color: var(--muted); font: 13px ui-monospace, monospace; }
+@media (max-width: 850px) {
+    .hardware-card { grid-template-columns: 1fr; gap: 16px; padding-block: 48px; }
+    .hardware-copy { display: contents; }
+    .hardware-copy h1 { margin: 0; }
+    .hardware-copy .section-kicker { margin: 0; }
+    .hardware-model { grid-row: 3; }
+    .hardware-model .case-stage { min-height: 290px; }
+    .hardware-copy dl { max-width: none; font-size: 14px; }
+    .hardware-copy .hero-copy { margin: 0 0 12px; }
 }

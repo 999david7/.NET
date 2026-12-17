@@ -112,16 +112,16 @@
     animated(resetFilters)();
     search.focus();
   });
-  document.querySelectorAll("[data-collection]").forEach(button => {
-    button.addEventListener("click", () => {
-      animated(() => {
-        resetFilters();
-        brand.value = button.dataset.collection;
-        updateProducts();
-      })();
-      document.getElementById("catalog-heading").scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start" });
-      brand.focus({ preventScroll: true });
-    });
-  });
+  const filters = document.querySelector(".filter-panel");
+  const compact = matchMedia("(max-width: 900px)");
+  const sizeFilters = () => { filters.open = !compact.matches; };
+  compact.addEventListener("change", sizeFilters);
+  sizeFilters();
+
+  const collection = new URLSearchParams(location.search).get("collection");
+  if ([...brand.options].some(option => option.value === collection)) {
+    brand.value = collection;
+    filters.open = true;
+  }
   updateProducts();
 })();

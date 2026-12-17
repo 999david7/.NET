@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#09090b">
 <meta name="color-scheme" content="dark">
-<meta name="description" content="Explore DWI hardware projects, including The Bond Case. Visit the project on GitHub for published updates and documentation.">
+<meta name="description" content="The Bond Case, a James Bond film library inside a suitcase, and a planned string of snowflake lights for winter.">
 <title>Hardware — DWI</title>
 <script>document.documentElement.classList.add("js");try{if(sessionStorage.getItem("dwi-nav")){document.documentElement.classList.add("is-arriving");sessionStorage.removeItem("dwi-nav")}}catch(e){}setTimeout(function(){if(!window.__dwiFx)document.documentElement.classList.add("reveal-all")},2500)</script>
 <link rel="stylesheet" href="styles.css">
@@ -27,21 +27,19 @@
 </div>
 </header>
 <main id="main" class="hardware-page">
-<section class="container hardware-hero" aria-labelledby="hardware-title" data-scene="cube" data-scene-x="0.45" data-scene-scale="1">
-  <div class="hardware-hero-copy">
-    <div class="eyebrow" data-reveal><span class="pulse-dot" aria-hidden="true"></span> The DWI hardware collection</div>
-    <h1 id="hardware-title" data-split>Hardware<span class="headline-period">.</span></h1>
-    <p class="hero-copy" data-reveal style="--delay:.4s">Explore our hardware projects and follow their progress. Designed with the same care as our software, developed in the open.</p>
-    <div class="actions" data-reveal style="--delay:.55s"><a class="button button-primary" href="#projects-heading">See projects <span aria-hidden="true">↓</span></a><a class="button button-secondary" href="https://github.com/DWI-INC">DWI-INC on GitHub <span aria-hidden="true">↗</span></a></div>
+<section class="container hardware-card" aria-labelledby="hardware-title" data-scene="cube" data-scene-x="0.48" data-scene-scale="0.95" data-scene-alpha="0.24">
+  <div class="hardware-copy">
+    <p class="section-kicker">Hardware · Client concept</p>
+    <h1 id="hardware-title">The Bond Case</h1>
+    <p class="hero-copy">Open the suitcase and pick a gadget. Press it, and the James Bond film it came from plays on the built-in screen.</p>
+    <dl id="projects-heading">
+      <div><dt>Project repository</dt><dd><a class="text-link" href="https://github.com/DWI-INC/The-Bond-Case">GitHub ↗</a></dd></div>
+      <div><dt>Stage</dt><dd>Concept</dd></div>
+      <div><dt>Availability</dt><dd>Private commission</dd></div>
+    </dl>
   </div>
-</section>
-
-<section class="container hardware-projects" aria-labelledby="projects-heading" data-scene="ring" data-scene-x="-0.5" data-scene-scale="0.9" data-scene-alpha="0.5">
-  <div class="section-heading"><div><p class="section-kicker">01 / Projects</p><h2 id="projects-heading">Explore hardware<span class="headline-period">.</span></h2></div><p>Project updates and documentation, straight from DWI.</p></div>
-  <article class="hardware-card" aria-labelledby="bond-case-title">
-    <div class="hardware-project-mark" aria-hidden="true">
-      <span class="hardware-tag">DWI / Hardware</span>
-      <div class="case-stage">
+  <figure class="hardware-model">
+    <div class="case-stage">
         <div class="case-3d">
           <div class="case-face case-front"><strong>DWI</strong></div>
           <div class="case-face case-back"></div>
@@ -51,21 +49,25 @@
           <div class="case-face case-bottom"></div>
         </div>
       </div>
-      <span class="hardware-tag">The Bond Case · Drag to rotate</span>
-    </div>
-    <div class="hardware-project-copy">
-      <p class="section-kicker">DWI / Hardware project</p>
-      <h3 id="bond-case-title">The Bond Case</h3>
-      <p>Find The Bond Case on GitHub. Follow the repository for project updates and documentation as they become available.</p>
-      <ul class="hardware-status">
-        <li><span class="status-dot is-active"></span>Repository published</li>
-        <li><span class="status-dot"></span>Design documentation</li>
-        <li><span class="status-dot"></span>Build guide &amp; release</li>
-      </ul>
-      <p class="hardware-project-note">Project details coming soon.</p>
-      <a class="button button-primary" href="https://github.com/DWI-INC/The-Bond-Case">View on GitHub <span aria-hidden="true">↗</span></a>
-    </div>
-  </article>
+    <figcaption>Concept model <span>Drag to rotate</span></figcaption>
+  </figure>
+</section>
+<section class="container project-note" aria-labelledby="case-design" data-scene="ring" data-scene-x="-0.4" data-scene-alpha="0.22">
+  <h2 id="case-design">Inside the case</h2>
+  <div>
+    <p>The Bond Case takes its name from James Bond and the suitcase itself. I’m designing it for a client who’ll be able to choose from every Bond film using a physical object instead of an on-screen menu.</p>
+    <p>The plan is to give each film its own signature gadget, set into a metal and leather case. Each one will act as a button for its film.</p>
+    <h3>What I’ll publish</h3>
+    <p>I plan to publish the CAD files, parts list and build instructions on <a class="text-link" href="https://github.com/DWI-INC/The-Bond-Case">GitHub ↗</a>. The films are copyrighted, so I won’t distribute them or sell the case.</p>
+  </div>
+</section>
+<section class="container project-note" aria-labelledby="winter-title" data-scene="sphere" data-scene-alpha="0.22">
+  <h2 id="winter-title">Snowflake lights</h2>
+  <div>
+    <p class="section-kicker">Planned for winter</p>
+    <p>My next hardware project is a string of lights shaped like snowflakes.</p>
+    <a class="text-link" href="about.html#about-contact-heading">Ask about a custom project →</a>
+  </div>
 </section>
 </main>
 <footer class="footer"><div class="container"><p class="footer-giant" aria-hidden="true">DWI-INC</p></div><div class="container footer-inner"><div class="footer-brand">DWI<span class="brand-period">.</span><small>Independent software &amp; hardware development</small></div><div class="footer-links"><a href="software.html">Software</a><a href="hardware.html">Hardware</a><a href="index.html#open-source">Open Source</a><a href="about.html">About</a><a href="mailto:hello@dwi-inc.net">Contact</a><a href="nutzungsbedingungen.html">Nutzungsbedingungen</a></div><p>© <span id="year">2026</span> DWI-INC. All rights reserved.</p></div></footer>

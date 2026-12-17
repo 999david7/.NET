@@ -1,49 +1,11 @@
 "use strict";
 
-/* ==========================================================================
-   DWI-INC — home page only
-   1. First-visit intro (logo, counter, curtain)
-   2. Hero: a polished chrome WebGL ribbon shaped like the DWI logo
-   3. Showcase: a pinned 3D cover-flow of every app, driven by scroll
-   ========================================================================== */
-
+// The interactive chrome ribbon on the homepage.
 (() => {
-  const root = document.documentElement;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
-  let introDoneAt = 0;
+  const startedAt = performance.now();
 
-  /* ------------------------------------------------------------------------
-     1. Intro
-     ------------------------------------------------------------------------ */
-  (() => {
-    const intro = document.querySelector(".intro");
-    const finish = () => {
-      introDoneAt = performance.now();
-      root.classList.remove("show-intro");
-      document.dispatchEvent(new CustomEvent("dwi:intro-done"));
-    };
-    if (!intro || !root.classList.contains("show-intro")) { finish(); return; }
-    const count = intro.querySelector(".intro-count");
-    const bar = intro.querySelector(".intro-bar span");
-    const start = performance.now();
-    const duration = 1500;
-    const tick = now => {
-      const t = clamp((now - start) / duration, 0, 1);
-      const eased = 1 - Math.pow(1 - t, 3);
-      if (count) count.textContent = String(Math.round(eased * 100)).padStart(3, "0");
-      if (bar) bar.style.transform = `scaleX(${eased})`;
-      if (t < 1) { requestAnimationFrame(tick); return; }
-      intro.classList.add("is-leaving");
-      setTimeout(finish, 450);
-      setTimeout(() => intro.remove(), 1300);
-    };
-    requestAnimationFrame(tick);
-  })();
-
-  /* ------------------------------------------------------------------------
-     2. Hero ribbon
-     ------------------------------------------------------------------------ */
   (() => {
     const host = document.querySelector("[data-hero-3d]");
     if (!host) return;
@@ -244,8 +206,7 @@
         velocity *= Math.pow(0.15, dt);
         spin += velocity + (reduceMotion ? 0 : dt * 0.18);
       }
-      // Entrance: fly in after the intro.
-      const since = introDoneAt ? (now - introDoneAt) / 1000 : 0;
+      const since = (now - startedAt) / 1000;
       const enter = reduceMotion ? 1 : clamp(since / 1.8, 0, 1);
       const eased = 1 - Math.pow(1 - enter, 4);
       const scrolled = clamp(window.scrollY / window.innerHeight, 0, 1.2);
@@ -283,92 +244,5 @@
     }
     document.addEventListener("visibilitychange", () => { if (!document.hidden) startLoop(); });
     startLoop();
-  })();
-
-  /* ------------------------------------------------------------------------
-     3. Showcase cover-flow
-     ------------------------------------------------------------------------ */
-  (() => {
-    const showcase = document.querySelector(".showcase");
-    if (!showcase) return;
-    const track = showcase.querySelector(".showcase-track");
-    const cards = [...track.querySelectorAll(".show-card")];
-    const counter = showcase.querySelector(".showcase-current");
-    const progressBar = showcase.querySelector(".showcase-progress span");
-    const wide = window.matchMedia("(min-width: 900px)");
-    let pinned = false, step = 0, cardWidth = 0;
-
-    const measure = () => {
-      pinned = wide.matches && !reduceMotion;
-      showcase.classList.toggle("is-pinned", pinned);
-      showcase.style.setProperty("--count", cards.length);
-      track.style.transform = "";
-      cards.forEach(card => { card.style.transform = ""; card.style.opacity = ""; });
-      if (!pinned) return;
-      cardWidth = cards[0].offsetWidth;
-      const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
-      step = cardWidth + gap;
-      update();
-    };
-
-    const progressNow = () => {
-      const rect = showcase.getBoundingClientRect();
-      const total = showcase.offsetHeight - window.innerHeight;
-      return total > 0 ? clamp(-rect.top / total, 0, 1) : 0;
-    };
-
-    let ticking = false;
-    function update() {
-      ticking = false;
-      if (!pinned) return;
-      const progress = progressNow();
-      const shift = progress * (cards.length - 1) * step;
-      const center = window.innerWidth / 2 - cardWidth / 2;
-      track.style.transform = `translate3d(${center - shift}px, 0, 0)`;
-      let active = 0;
-      cards.forEach((card, index) => {
-        const d = (index * step - shift) / step;
-        const ad = Math.abs(d);
-        if (ad < 0.5) active = index;
-        const rotate = clamp(d, -2.5, 2.5) * -32;
-        const depth = -Math.min(ad, 3) * 170;
-        const lift = Math.min(ad, 3) * 18;
-        card.style.transform = `translate3d(0, ${lift}px, ${depth}px) rotateY(${rotate}deg)`;
-        card.style.opacity = clamp(1.25 - Math.max(0, ad - 1.6) * 0.55, 0, 1);
-        card.style.zIndex = String(100 - Math.round(ad * 10));
-        card.classList.toggle("is-active", ad < 0.5);
-      });
-      if (counter) counter.textContent = String(active + 1).padStart(2, "0");
-      if (progressBar) progressBar.style.transform = `scaleX(${(active + 1) / cards.length})`;
-    }
-
-    window.addEventListener("scroll", () => {
-      if (pinned && !ticking) { ticking = true; requestAnimationFrame(update); }
-    }, { passive: true });
-    window.addEventListener("resize", measure);
-    wide.addEventListener?.("change", measure);
-
-    // Keyboard users: bring a focused card to the center.
-    cards.forEach((card, index) => {
-      card.addEventListener("focusin", () => {
-        if (!pinned || !card.querySelector(":focus-visible")) return;
-        const total = showcase.offsetHeight - window.innerHeight;
-        const top = showcase.getBoundingClientRect().top + window.scrollY;
-        window.scrollTo({ top: top + total * index / (cards.length - 1), behavior: "instant" });
-      });
-      // Clicking a side card brings it to the center instead of following its link.
-      card.addEventListener("click", event => {
-        if (!pinned || card.classList.contains("is-active")) return;
-        if (!event.target.closest("a")) return;
-        event.preventDefault();
-        const total = showcase.offsetHeight - window.innerHeight;
-        const top = showcase.getBoundingClientRect().top + window.scrollY;
-        window.scrollTo({ top: top + total * index / (cards.length - 1), behavior: "smooth" });
-      });
-    });
-
-    if (document.readyState === "complete") measure();
-    else window.addEventListener("load", measure);
-    measure();
   })();
 })();
