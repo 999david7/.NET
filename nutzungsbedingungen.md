@@ -1,14 +1,14 @@
 # Nutzungsbedingungen und Haftungshinweise
 
-**DWI · Version 2.0 · Stand 17. Dezember 2026**
+**DWI · Version 2.1 · Stand 17. Dezember 2026**
 
 Diese Hinweise betreffen [dwi-inc.net](https://dwi-inc.net/), die dort kostenlos angebotenen Programme und die vorgestellten Hardwareprojekte. Für den Programmcode gilt die Lizenz der jeweiligen Version. Für technische Arbeiten sind die Sicherheitshinweise in § 5 besonders wichtig.
 
-## § 1 – Wer hinter DWI steht
+## § 1 – Impressum und Offenlegung
 
 **Projektbetreiber und Medieninhaber** ist David Winkler, Innsbruck, Österreich. Kontakt per E-Mail an [hello@dwi-inc.net](mailto:hello@dwi-inc.net).
 
-DWI, DWI-INC und David Winkler International sind Bezeichnungen für mein persönliches Entwicklungsprojekt. Die Bezeichnung „INC“ steht hier für keine eingetragene Gesellschaft. Die Website informiert über meine Software, Hardwareentwürfe und deren Entwicklung.
+DWI-INC steht für „David Winkler International – Next Generation Open Source Coding Project“. DWI und DWI-INC sind Projektnamen. Unter diesen Namen ist keine Gesellschaft eingetragen. Die Website informiert über meine Software, Hardwareentwürfe und deren Entwicklung.
 
 Ich bin minderjährig. Für rechtsgeschäftliche Verpflichtungen gelten die gesetzlichen Regeln über meine Geschäftsfähigkeit und Vertretung. Wo eine Zustimmung meiner gesetzlichen Vertretung oder eine gerichtliche Genehmigung erforderlich ist, ersetzt die Veröffentlichung auf dieser Website diese Zustimmung oder Genehmigung nicht.
 
@@ -64,7 +64,7 @@ Die Website enthält Links zu externen Diensten. Für deren Inhalte und Funktion
 
 Auf der Softwareübersicht und den Produktseiten von Freo und SolidWork fragt der Browser beim Laden aktuelle Versionsinformationen direkt bei GitHub ab. Dabei erhält GitHub technisch bedingt unter anderem die IP-Adresse. Auch ein Download über GitHub stellt eine Verbindung zu diesem Dienst her. Weitere Informationen enthält die [Datenschutzerklärung von GitHub](https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement).
 
-Angaben zur Offline-Nutzung einzelner Apps beziehen sich auf deren Funktionen. Für den Aufruf von Websites oder das Abrufen aktueller Wetterdaten ist eine Verbindung zu den jeweiligen Diensten erforderlich. Diese Hinweise ersetzen keine vollständige Datenschutzinformation für die Website.
+Angaben zur Offline-Nutzung einzelner Apps beziehen sich auf deren Funktionen. Für den Aufruf von Websites oder das Abrufen aktueller Wetterdaten ist eine Verbindung zu den jeweiligen Diensten erforderlich. Wie diese Website Daten verarbeitet und welche Rechte du hast, steht in der [Datenschutzerklärung](https://www.dwi-inc.net/datenschutz.html).
 
 ## § 9 – Anwendbares Recht und Änderungen
 

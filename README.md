@@ -1,10 +1,12 @@
-# DWI website
+# DWI-INC website
 
-Open `index.html` in your browser. `software.html` presents all apps in a responsive product grid with search, category, collection, and operating-system filters, plus featured or alphabetical sorting. All 13 apps have a standalone product page in `Products/` with an overview, features, and downloads. Shared styles, scripts, assets, and installers stay in their existing locations. Freo, SolidWork, and Cloudy also have screenshots from their project documentation.
+David Winkler International – Next Generation Open Source Coding Project. An independent project by David Winkler in Innsbruck, Austria.
 
-The directory labels Freo and SolidWork under DWI; Quill, Melora, Times, LBrowser, Keepy, Cloudy, Ghosty, and Calcium under Open Apps; and Wired Paper, Wired Grid, and Wired Slides under Wired Office. Open Apps is the site name for the apps in the [Replace-Big-Tech-Apps](https://github.com/Replace-Big-Tech-Apps) GitHub organization, plus Melora, whose repository is under 999david7; the GitHub links still use the organization's real name. The homepage shows all 13 apps in a carousel and links to the full directory.
+Open `index.html` in your browser. `software.html` presents all apps in a responsive directory with search, category, collection, and operating-system filters, plus featured or alphabetical sorting. All 13 apps have a standalone product page in `Products/` with an overview, features, and downloads. Shared styles, scripts, assets, and installers stay in their existing locations. Freo, SolidWork, and Cloudy also have screenshots from their project documentation.
 
-Every card in the directory includes a Downloads menu with direct links to installer files.
+The directory labels Freo and SolidWork under DWI; Quill, Melora, Times, LBrowser, Keepy, Cloudy, Ghosty, and Calcium under Open Apps; and Wired Paper, Wired Grid, and Wired Slides under Wired Office. Open Apps is the site name for the apps in the [Replace-Big-Tech-Apps](https://github.com/Replace-Big-Tech-Apps) GitHub organization, plus Melora, whose repository is under 999david7; the GitHub links still use the organization's real name. The homepage links to SolidWork and each collection in the directory.
+
+All installer links in the directory and product pages open the German safety notice in `download.html`. Only the final button starts the download. Static links use fragment IDs and work without JavaScript. The update script regenerates the matching destinations in the same pass. Live Freo and SolidWork releases use validated repository paths in `releases.js`.
 
 ## Design and motion
 
@@ -12,16 +14,15 @@ The site uses a restrained, monochrome design shared by every page (`styles.css`
 
 - **Type:** Inter for everything, plus Instrument Serif italic for emphasized words (wrap them in `<span class="serif">`). Both fonts are self-hosted in `assets/fonts/` under the SIL Open Font License (see `assets/fonts/LICENSE.txt`), so the site makes no requests to Google Fonts or any other font service.
 - **3D hero (`home.js`):** a polished chrome ribbon modeled on the logo, rendered with WebGL. Visitors can drag it to rotate it.
-- **App carousel (`home.js`):** on desktop, scrolling moves a 3D carousel of all 13 apps. On phones, or with reduced motion, it becomes a swipeable row.
 - **Particle scene (`script.js`):** a subtle field of monochrome particles that changes shape between sections. Sections choose the shape with `data-scene="mobius|knot|galaxy|sphere|cube|ring|helix|wave"`, with optional `data-scene-x`, `data-scene-scale` and `data-scene-alpha`. Product pages tint it through the `--tone-*` variables.
-- **Motion:** a short logo intro on the first visit of a session, word-by-word headline reveals (`data-split`), scroll reveals (`data-reveal`), a scroll-lit philosophy statement, a gentle card tilt, page transitions, and animated catalog filtering.
+- **Motion:** word-by-word headline reveals (`data-split`), scroll reveals (`data-reveal`), a scroll-lit philosophy statement, a gentle card tilt, page transitions, and animated catalog filtering.
 - **Hardware:** The Bond Case is a CSS 3D model that visitors can drag to rotate.
 
 Without WebGL or JavaScript the pages stay fully readable, and `prefers-reduced-motion` turns the animations off.
 
 ## Nutzungsbedingungen
 
-`nutzungsbedingungen.html` displays the supplied terms and links to the downloadable source file, `nutzungsbedingungen.md`. Every page links to the terms in its footer. Keep both versions in sync. Before publishing, verify the operator disclosures, privacy information, permissions for a minor and the legal requirements for any public offer of commissioned work in Austria.
+`nutzungsbedingungen.html` displays the supplied terms and links to the downloadable source file, `nutzungsbedingungen.md`. Every page links to the terms, operator information and `datenschutz.html` in its footer. Review privacy disclosures when hosting, email, API requests or logging settings change. Keep both versions in sync. Before publishing, verify the operator disclosures, privacy information, permissions for a minor and the legal requirements for any public offer of commissioned work in Austria.
 
 ## Official app logos
 
@@ -65,7 +66,7 @@ For GitHub Pages, publish this directory's static files, including `downloads/`.
 
 ## Software catalog
 
-`software.css` and `software.js` contain the catalog-specific design and interactions. The homepage and product pages use the existing shared styles. The catalog includes a three-column desktop grid, a tablet grid, and single-column phone cards. Search, category, collection, and operating-system filters combine; Reset restores all products. Collection cards at the bottom filter and return to the product grid.
+`software.css` and `software.js` contain the catalog-specific design and interactions. The homepage and product pages use the existing shared styles. The directory uses a responsive list with collapsible filters. Search, category, collection, and operating-system filters combine. Reset restores all products.
 
 Product pages and download disclosures remain available without JavaScript. Installer links retain the `downloads:<product>` markers used by `scripts/update-downloads.py`. With JavaScript enabled, operating-system labels and filtering are derived from the current download links.
 
@@ -77,8 +78,8 @@ The static download updater uses the same repositories. When no release is publi
 
 ## About
 
-`about.html` describes the company: who DWI-INC (David Winkler International) is, who its software, hardware, and coffee recipes are for, who owns it, and what it stands for. It also shows how the three software collections, their GitHub accounts, and the coffee recipe brand [Bean4U](https://bean4u.dwi-inc.net/) fit together. The About tab in every header and footer links here; the home page's About section links to it too. Its styles are in the "ABOUT PAGE" section of `styles.css`.
+`about.html` explains the project name, history, funding, collections and [Bean4U](https://bean4u.dwi-inc.net/).
 
 ## Hardware
 
-`hardware.html` presents DWI hardware projects, starting with [The Bond Case](https://github.com/DWI-INC/The-Bond-Case). The shared header and footer link to Hardware from every page. `hardware.css` styles the responsive project listing. The repository was empty when added, so the page links to GitHub and marks project details as coming soon.
+`hardware.html` presents DWI hardware projects, starting with [The Bond Case](https://github.com/DWI-INC/The-Bond-Case). The shared header and footer link to Hardware from every page. `hardware.css` styles the responsive project listing. The case is a concept. Snowflake lights are listed as a future project.

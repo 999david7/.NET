@@ -107,6 +107,9 @@ onScrollChrome();
 (() => {
   const nativeTransitions = "PageRevealEvent" in window && CSS.supports?.("selector(::view-transition)");
   if (nativeTransitions || reduceMotion) return;
+  if (document.referrer && new URL(document.referrer).origin === location.origin) {
+    root.classList.add("is-arriving");
+  }
   const curtain = document.createElement("div");
   curtain.className = "page-curtain";
   curtain.setAttribute("aria-hidden", "true");
@@ -124,7 +127,6 @@ onScrollChrome();
     if (!/\.html?$|\/$/.test(url.pathname)) return;
     if (url.pathname === location.pathname) return; // in-page anchors scroll normally
     event.preventDefault();
-    try { sessionStorage.setItem("dwi-nav", "1"); } catch { /* private mode */ }
     curtain.classList.add("is-leaving");
     setTimeout(() => { location.href = url.href; }, 520);
   });

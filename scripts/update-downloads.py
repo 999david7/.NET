@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Refresh installer links on the software directory and product pages."""
+import hashlib
 import html
 import json
 import os
@@ -210,6 +211,42 @@ def directory_downloads(product, repo, release):
     )
 
 
+def route_installers(markup, product, packages, prefix=""):
+    """Keep the original file URLs only on the common notice page."""
+    repo = REPOSITORIES[product]
+    def route(match):
+        url = html.unescape(match[1]).removeprefix("../")
+        if url.startswith("downloads/"):
+            if product not in LOCAL_INSTALLERS or url != "downloads/" + LOCAL_INSTALLERS[product][0]:
+                raise ValueError(f"Unknown local installer: {url}")
+            source = "dwi-inc.net"
+            attr = " download"
+        elif url.startswith(f"https://github.com/{repo}/releases/download/"):
+            source = "GitHub"
+            attr = ""
+        else:
+            raise ValueError(f"Unexpected installer: {url}")
+        key = product + "-" + hashlib.sha256(url.encode()).hexdigest()[:16]
+        filename = html.escape(url.rsplit("/", 1)[-1])
+        name = product_name(repo)
+        packages[key] = (
+            f'<div class="installer" id="{key}">'
+            f'<p class="file-info"><strong>{name}</strong> · {source}<br><code>{filename}</code></p>'
+            f'<a class="button button-primary" href="{html.escape(url)}"{attr}>{name} herunterladen ↓</a></div>'
+        )
+        return f'href="{prefix}download.html#{key}"'
+
+    return re.sub(r'href="((?:\.\./)?downloads/[^"]+|https://github\.com/[^"]+/releases/download/[^"]+)"(?: download)?', route, markup)
+
+
+def notice_page(packages):
+    page = (ROOT / "download.html").read_text()
+    start, end = "<!-- installers -->", "<!-- /installers -->"
+    before, tail = page.split(start)
+    _, after = tail.split(end)
+    return before + start + "\n" + "\n".join(packages.values()) + "\n" + end + after
+
+
 def main():
     # Prepare every update before writing any pages.
     headers = {"Accept": "application/vnd.github+json", "User-Agent": "DWI-download-updater"}
@@ -219,14 +256,15 @@ def main():
     directory_path = ROOT / "software.html"
     directory = directory_path.read_text()
     updates = {}
+    packages = {}
     for product, repo in REPOSITORIES.items():
         release = latest_release(product, repo, headers)
         marker = rf'(<!-- downloads:{product} -->).*?(<!-- /downloads:{product} -->)'
-        details = directory_downloads(product, repo, release)
+        details = route_installers(directory_downloads(product, repo, release), product, packages)
         directory, count = re.subn(marker, lambda match: f"{match[1]}\n{details}\n{match[2]}", directory, flags=re.S)
         if count != 1:
             raise ValueError(f"Missing or duplicate download markers for {product}")
-        content = download_section(product, repo, release)
+        content = route_installers(download_section(product, repo, release), product, packages, "../")
         path = ROOT / "Products" / f"{product}.html"
         page = path.read_text()
         pattern = r'<div class="release-list"[^>]*>.*?<p class="download-note">.*?</p>'
@@ -235,6 +273,7 @@ def main():
             raise ValueError(f"Download section missing: {path}")
         updates[path] = updated
     updates[directory_path] = directory
+    updates[ROOT / "download.html"] = notice_page(packages)
     for path, content in updates.items():
         path.write_text(content)
         print(f"Updated {path.name}")

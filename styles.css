@@ -711,6 +711,8 @@ main { position: relative; z-index: 1; }
 .about h2 { font-size: clamp(42px, 5.4vw, 80px); }
 .about h2 .line { display: block; }
 .about-copy p { font-size: 19px; line-height: 1.7; color: var(--ink-2); margin: 6px 0 22px; }
+.about-hero .project-name, .about-copy .project-name { font-size: 17px; color: var(--muted); line-height: 1.55; margin: 18px 0 24px; }
+.project-name strong { color: var(--ink-2); font-weight: 500; }
 .about-copy .muted { color: var(--muted); font-size: 16px; }
 .about-facts {
     display: grid;
@@ -1176,6 +1178,36 @@ body[data-product] .product-intro .product-meta { color: color-mix(in srgb, var(
 .legal-content li::marker { color: var(--faint); }
 .legal-content hr { border: 0; border-top: 1px solid var(--rule); margin: 56px 0 32px; }
 .legal-content a { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--faint); }
+
+/* Installer notices use fragment targets so static downloads also work without JS. */
+.download-notice { padding-block: 48px 104px; }
+.notice-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 360px);
+    align-items: start;
+    gap: clamp(42px, 7vw, 112px);
+    margin-top: 50px;
+}
+.notice-copy h1 { font-size: clamp(34px, 5vw, 68px); font-weight: 540; line-height: 1.05; letter-spacing: -.05em; margin: 0 0 28px; }
+.notice-copy h2 { font-size: clamp(21px, 2vw, 26px); line-height: 1.25; font-weight: 540; letter-spacing: -.025em; margin: 36px 0 12px; }
+.notice-copy p { color: var(--ink-2); line-height: 1.75; margin: 0 0 18px; }
+.notice-copy .notice-lead { color: var(--ink); font-size: clamp(18px, 2vw, 22px); line-height: 1.55; }
+.notice-copy a, .missing-file a { text-decoration: underline; text-underline-offset: 4px; }
+.notice-file { position: sticky; top: 108px; display: flex; flex-direction: column; border-top: 1px solid var(--rule-strong); }
+.notice-file h2 { font-size: 15px; color: var(--muted); font-weight: 500; margin: 22px 0 14px; }
+.installer, .file-hint { display: none; }
+.installer:target, .installer.live-file { display: contents; }
+.notice-file:has(.installer:target, .live-file) .missing-file { display: none; }
+.notice-file:has(.installer:target, .live-file) .file-hint { display: block; order: 1; color: var(--muted); font-size: 14px; margin: 18px 0 24px; }
+.file-info { margin: 0; overflow-wrap: anywhere; }
+.file-info strong { font-size: 22px; letter-spacing: -.025em; font-weight: 540; }
+.file-info code { display: block; color: var(--ink-2); margin-top: 8px; font-size: 14px; }
+.installer .button { order: 2; white-space: normal; text-align: center; }
+@media (max-width: 860px) {
+    .download-notice { padding-block: 30px 64px; hyphens: auto; overflow-wrap: anywhere; }
+    .notice-layout { grid-template-columns: minmax(0, 1fr); margin-top: 32px; gap: 20px; }
+    .notice-file { position: static; }
+}
 
 /* --------------------------------------------------------------------------
    Page transitions
