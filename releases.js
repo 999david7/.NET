@@ -119,6 +119,8 @@
           return `<details class="download-platform" name="${id}-platform"><summary><span>${platform}</span><span class="disclosure-arrow" aria-hidden="true"></span></summary><div class="download-architectures"><p class="download-prompt">Choose your processor</p>${groups}</div></details>`;
         }).join("");
         product.querySelector(".download-note").innerHTML = `Choose the package that matches your operating system and processor. <a href="${repository}/releases/latest">Release notes and all downloads ↗</a>`;
+        delete product.querySelector(".release-list").dataset.system;
+        document.dispatchEvent(new CustomEvent("dwi:releases-updated", {detail: {name}}));
       }
     } catch {
       // Network failures leave the static downloads usable.

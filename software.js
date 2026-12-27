@@ -8,7 +8,7 @@
   const categories = [...document.querySelectorAll('input[name="category"]')];
   const search = document.getElementById("product-search");
   const brand = document.getElementById("brand-filter");
-  const platform = document.getElementById("platform-filter");
+  const systems = [...document.querySelectorAll('input[name="platform"]')];
   const sort = document.getElementById("product-sort");
   const count = document.getElementById("directory-count");
   const empty = document.getElementById("directory-empty");
@@ -73,6 +73,7 @@
   function updateProducts() {
     const category = categories.find(input => input.checked)?.value || "all";
     const terms = normalize(search.value).split(/\s+/).filter(Boolean);
+    const platform = systems.find(input => input.checked)?.value || "all";
     let visible = 0;
     const ordered = [...products].sort((a, b) => {
       if (sort.value === "az") return a.name.localeCompare(b.name);
@@ -82,7 +83,7 @@
     ordered.forEach(product => {
       const show = (category === "all" || product.card.dataset.category === category)
         && (brand.value === "all" || product.card.dataset.brand === brand.value)
-        && (platform.value === "all" || product.platforms.includes(platform.value))
+        && (platform === "all" || product.platforms.includes(platform))
         && terms.every(term => product.searchText.includes(term));
       product.card.hidden = !show;
       if (show) visible++;
@@ -90,8 +91,8 @@
       grid.append(product.card);
     });
     count.textContent = visible === products.length
-      ? `${visible} products`
-      : `${visible} of ${products.length} products`;
+      ? `${visible} apps`
+      : `${visible} of ${products.length} apps`;
     empty.hidden = visible !== 0;
     document.dispatchEvent(new CustomEvent("dwi:catalog-updated"));
   }
@@ -100,13 +101,13 @@
     search.value = "";
     categories.find(input => input.value === "all").checked = true;
     brand.value = "all";
-    platform.value = "all";
+    systems.find(input => input.value === "all").checked = true;
     sort.value = "featured";
     updateProducts();
   }
 
   search.addEventListener("input", updateProducts);
-  [...categories, brand, platform, sort].forEach(control => control.addEventListener("change", animated(updateProducts)));
+  [...categories, ...systems, brand, sort].forEach(control => control.addEventListener("change", animated(updateProducts)));
   document.getElementById("reset-filters").addEventListener("click", animated(resetFilters));
   document.getElementById("empty-reset").addEventListener("click", () => {
     animated(resetFilters)();
@@ -118,7 +119,10 @@
   compact.addEventListener("change", sizeFilters);
   sizeFilters();
 
-  const collection = new URLSearchParams(location.search).get("collection");
+  const query = new URLSearchParams(location.search);
+  const system = systems.find(input => input.value === query.get("platform"));
+  if (system) system.checked = true;
+  const collection = query.get("collection");
   if ([...brand.options].some(option => option.value === collection)) {
     brand.value = collection;
     filters.open = true;

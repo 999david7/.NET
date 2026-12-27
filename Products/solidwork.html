@@ -1,8 +1,32 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#09090b"><meta name="color-scheme" content="dark"><meta name="description" content="SolidWork by DWI — Parametric CAD for parts, assemblies, drawings, simulation, and circuit boards."><title>SolidWork — DWI Software</title><script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.__dwiFx)document.documentElement.classList.add("reveal-all")},2500)</script><link rel="stylesheet" href="../styles.css"><script src="../script.js" defer></script><script src="../releases.js" defer></script></head>
-<body data-product="solidwork"><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><div class="container header-inner"><a class="wordmark" href="../index.html" aria-label="DWI home"><img src="../Logo.png" alt="" class="site-logo"><span>DWI<span class="brand-period">.</span></span></a><button class="menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Open navigation"><span></span><span></span><span></span></button><nav class="nav" id="main-nav" aria-label="Main navigation"><a href="../software.html">Software</a><a href="../hardware.html">Hardware</a><a href="../index.html#open-source">Open Source</a><a href="../about.html">About</a><a href="../index.html#contact">Contact</a></nav></div></header>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#09090b"><meta name="color-scheme" content="dark"><meta name="description" content="SolidWork by DWI — Parametric CAD for parts, assemblies, drawings, simulation, and circuit boards."><title>SolidWork — Free app for macOS, Windows and Linux | DWI</title>
+<link rel="icon" href="../assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="canonical" href="https://www.dwi-inc.net/Products/solidwork.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="DWI">
+<meta property="og:title" content="SolidWork — Free app for macOS, Windows and Linux | DWI">
+<meta property="og:description" content="SolidWork by DWI — Parametric CAD for parts, assemblies, drawings, simulation, and circuit boards.">
+<meta property="og:url" content="https://www.dwi-inc.net/Products/solidwork.html">
+<meta property="og:image" content="https://www.dwi-inc.net/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.__dwiFx)document.documentElement.classList.add("reveal-all")},2500)</script><link rel="stylesheet" href="../styles.css"><link rel="stylesheet" href="../demos.css"><script src="../script.js" defer></script><script src="../demos.js" defer></script><script src="../releases.js" defer></script></head>
+<body data-product="solidwork"><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><div class="container header-inner"><a class="wordmark" href="../index.html" aria-label="DWI home"><img src="../assets/logo-mark.webp" alt="" class="site-logo"><span>DWI<span class="brand-period">.</span></span></a><button class="menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Open navigation"><span></span><span></span><span></span></button><nav class="nav" id="main-nav" aria-label="Main navigation"><a href="../software.html">Software</a><a href="../hardware.html">Hardware</a><a href="../index.html#open-source">Open Source</a><a href="../about.html">About</a><a href="../index.html#contact">Contact</a></nav></div></header>
 <main id="main">
-<section class="product-hero container"><a class="breadcrumb" href="../software.html">← All software</a><div class="product-intro"><div class="product-icon hero-icon solidwork"><img src="../assets/solidwork.png" alt="" class="product-logo" data-logo><span class="fallback-mark" aria-hidden="true">S</span></div><span class="product-meta">3D CAD / ENGINEERING</span><h1 data-split>SolidWork<span class="headline-period">.</span></h1><p class="hero-copy">A parametric CAD modeller for macOS, Windows, and Linux. Build parts from dimensioned sketches, fit them into assemblies, and generate drawings that update when the model changes.</p><div class="actions"><a href="#download" class="button button-primary">SolidWork releases <span aria-hidden="true">↓</span></a><a href="https://github.com/DWI-INC/SolidWork" class="button button-secondary">View on GitHub <span aria-hidden="true">↗</span></a></div></div></section>
+<section class="product-hero container" aria-labelledby="product-title">
+  <a class="breadcrumb" href="../software.html">← All software</a>
+  <div class="product-intro">
+    <div class="product-text">
+      <p class="product-meta">DWI · Engineering</p>
+      <h1 data-split id="product-title">SolidWork</h1>
+      <p class="hero-copy">A parametric CAD modeller for macOS, Windows, and Linux. Build parts from dimensioned sketches, fit them into assemblies, and generate drawings that update when the model changes.</p>
+      <div class="actions">
+        <a class="button button-primary" href="#download">Download SolidWork <span aria-hidden="true">↓</span></a>
+        <a class="button button-secondary" href="https://github.com/DWI-INC/SolidWork">Source code <span aria-hidden="true">↗</span></a>
+      </div>
+      <p class="product-facts">Free and open source, for macOS, Windows and Linux.</p>
+    </div>
+    <img alt="" class="product-hero-icon" height="256" src="../assets/solidwork.png" width="256">
+  </div>
+</section>
 <section class="section container product-preview" id="preview" aria-labelledby="preview-heading">
   <h2 id="preview-heading">SolidWork in use</h2>
   <figure>
@@ -10,8 +34,31 @@
     <figcaption>A bracket with a central boss and four mounting holes in SolidWork.</figcaption>
   </figure>
 </section>
-<section class="section container" id="overview"><div class="section-heading"><div><p class="section-kicker">01 / OVERVIEW</p><h2>Features</h2></div><p>SolidWork is written in Rust with its own geometry kernel, constraint solvers, and STEP reader.</p></div><div class="feature-grid"><div class="feature"><h3>Parts, assemblies, drawings</h3><p>Model from dimensioned sketches, assemble parts, screws, and boards, and keep drawings associated with the model.</p></div><div class="feature"><h3>Simulation and manufacturing</h3><p>Run structural, thermal, and flow simulation, slice for FDM printing, and prepare CNC milling.</p></div><div class="feature"><h3>Circuit boards</h3><p>Draw schematics, route boards, check design rules, and export Gerber, drill, and KiCad files.</p></div></div></section>
-<section class="download-section" id="download"><div class="container"><p class="section-kicker">02 / DOWNLOADS</p><h2>Get SolidWork.</h2><p class="download-lead">Choose your operating system, then your processor and package.</p><div class="release-list" aria-label="SolidWork downloads">
+<section class="section container" id="overview" aria-labelledby="overview-heading">
+  <div class="section-heading"><h2 id="overview-heading">What SolidWork can do</h2><p>SolidWork is written in Rust with its own geometry kernel, constraint solvers, and STEP reader.</p></div>
+  <div class="feature-grid"><div class="feature"><h3>Parts, assemblies, drawings</h3><p>Model from dimensioned sketches, assemble parts, screws, and boards, and keep drawings associated with the model.</p></div><div class="feature"><h3>Simulation and manufacturing</h3><p>Run structural, thermal, and flow simulation, slice for FDM printing, and prepare CNC milling.</p></div><div class="feature"><h3>Circuit boards</h3><p>Draw schematics, route boards, check design rules, and export Gerber, drill, and KiCad files.</p></div></div>
+</section>
+<section class="container product-demo" aria-labelledby="demo-heading" data-demo="section">
+<h2 id="demo-heading">Change a dimension and the part follows</h2>
+<p>In parametric CAD, a part is built from its measurements. Move a slider to see the idea.</p>
+<div class="bracket" data-demo="bracket">
+<div class="bracket-panel">
+<div class="bracket-control"><label for="dim-length">Length <output for="dim-length">120 mm</output></label><input id="dim-length" max="150" min="90" name="length" type="range" value="120"/></div>
+<div class="bracket-control"><label for="dim-width">Width <output for="dim-width">80 mm</output></label><input id="dim-width" max="100" min="66" name="width" type="range" value="80"/></div>
+<div class="bracket-control"><label for="dim-boss">Boss height <output for="dim-boss">42 mm</output></label><input id="dim-boss" max="70" min="8" name="boss" type="range" value="42"/></div>
+<div class="bracket-control"><label for="dim-hole">Hole diameter <output for="dim-hole">12 mm</output></label><input id="dim-hole" max="18" min="5" name="hole" type="range" value="12"/></div>
+<button class="bracket-reset" data-reset type="button">Reset dimensions</button>
+<dl class="bracket-facts"><div><dt>Volume</dt><dd data-volume>–</dd></div><div><dt>Mass in aluminium</dt><dd data-mass>–</dd></div></dl>
+</div>
+<div class="bracket-stage"><p class="bracket-hint">Drag to rotate</p></div>
+</div>
+<p class="demo-caption" data-demo="caption">This is a small browser demo, not SolidWork itself. The app adds sketches, assemblies, drawings, simulation and circuit boards.</p>
+</section>
+<section class="download-section" id="download" aria-labelledby="download-heading">
+  <div class="container">
+    <h2 id="download-heading">Download SolidWork</h2>
+    <p class="download-lead">Choose your operating system, then your processor and package.</p>
+    <div class="release-list" aria-label="SolidWork downloads">
 <details class="download-platform" name="solidwork-platform"><summary><span>macOS</span><span class="disclosure-arrow" aria-hidden="true"></span></summary><div class="download-architectures"><p class="download-prompt">Choose your processor</p><details class="download-architecture" name="solidwork-macOS-architecture"><summary><span>Apple silicon (ARM64)</span><span class="disclosure-arrow" aria-hidden="true"></span></summary><div class="download-packages"><div class="release-item"><div><strong>.dmg — macOS installer</strong><small>Version 1.0.0 · 12.9 MB</small></div><a class="button button-primary" href="../download.html#solidwork-6e9902f16a03d3af" aria-label="Download SolidWork for macOS · Apple silicon (ARM64) (DMG installer)">Download ↓</a></div></div></details>
 <details class="download-architecture" name="solidwork-macOS-architecture"><summary><span>Intel (x86_64)</span><span class="disclosure-arrow" aria-hidden="true"></span></summary><div class="download-packages"><div class="release-item"><div><strong>.dmg — macOS installer</strong><small>Version 1.0.0 · 13.8 MB</small></div><a class="button button-primary" href="../download.html#solidwork-f1d1a3970fa95f6d" aria-label="Download SolidWork for macOS · Intel (x86_64) (DMG installer)">Download ↓</a></div></div></details></div></details>
 <details class="download-platform" name="solidwork-platform"><summary><span>Windows</span><span class="disclosure-arrow" aria-hidden="true"></span></summary><div class="download-architectures"><p class="download-prompt">Choose your processor</p><details class="download-architecture" name="solidwork-Windows-architecture"><summary><span>ARM64</span><span class="disclosure-arrow" aria-hidden="true"></span></summary><div class="download-packages"><div class="release-item"><div><strong>.exe — Windows setup</strong><small>Version 1.0.0 · 10.0 MB</small></div><a class="button button-primary" href="../download.html#solidwork-68c000a4e220e464" aria-label="Download SolidWork for Windows · ARM64 (Installer)">Download ↓</a></div></div></details>
@@ -23,6 +70,25 @@
 <details class="download-architecture" name="solidwork-Linux-architecture"><summary><span>x64 (x86_64)</span><span class="disclosure-arrow" aria-hidden="true"></span></summary><div class="download-packages"><div class="release-item"><div><strong>.AppImage — portable app</strong><small>Version 1.0.0 · 14.4 MB</small></div><a class="button button-primary" href="../download.html#solidwork-1b63e3a84202b2b0" aria-label="Download SolidWork for Linux · x64 (x86_64) (AppImage)">Download ↓</a></div>
 <div class="release-item"><div><strong>.deb — Debian / Ubuntu</strong><small>Version 1.0.0 · 11.6 MB</small></div><a class="button button-primary" href="../download.html#solidwork-dd61badcc38693fa" aria-label="Download SolidWork for Linux · x64 (x86_64) (DEB package)">Download ↓</a></div>
 <div class="release-item"><div><strong>.rpm — Fedora / Red Hat</strong><small>Version 1.0.0 · 14.5 MB</small></div><a class="button button-primary" href="../download.html#solidwork-e7eb74756de95080" aria-label="Download SolidWork for Linux · x64 (x86_64) (RPM package)">Download ↓</a></div></div></details></div></details>
-</div><p class="download-note">Choose the package that matches your operating system and processor. <a href="https://github.com/DWI-INC/SolidWork/releases/latest">Release notes and all downloads ↗</a></p></div></section>
-<section class="container related-section"><p class="section-kicker">03 / MORE SOFTWARE</p><h2>Related apps</h2><div class="other-grid"><a class="other-item" href="melora.html"><span class="product-icon small melora"><img src="../assets/melora.png" alt="" class="product-logo" data-logo><span class="fallback-mark" aria-hidden="true">M</span></span><span>Melora</span><span aria-hidden="true">↗</span></a><a class="other-item" href="quill.html"><span class="product-icon small quill"><img src="../assets/quill.png" alt="" class="product-logo" data-logo><span class="fallback-mark" aria-hidden="true">Q</span></span><span>Quill</span><span aria-hidden="true">↗</span></a><a class="other-item" href="freo.html"><span class="product-icon small freo"><img src="../assets/freo.png" alt="" class="product-logo" data-logo><span class="fallback-mark" aria-hidden="true">F</span></span><span>Freo</span><span aria-hidden="true">↗</span></a></div></section>
-</main><footer class="footer"><div class="container"><p class="footer-giant" aria-hidden="true">DWI-INC</p></div><div class="container footer-inner"><div class="footer-brand">DWI<span class="brand-period">.</span><small>Independent software &amp; hardware development</small></div><div class="footer-links"><a href="../software.html">Software</a><a href="../hardware.html">Hardware</a><a href="../index.html#open-source">Open Source</a><a href="../about.html">About</a><a href="../index.html#contact">Contact</a><a href="../nutzungsbedingungen.html#section-1">Impressum</a><a href="../datenschutz.html">Datenschutz</a><a href="../nutzungsbedingungen.html">Nutzungsbedingungen</a></div><p>© <span id="year">2026</span> DWI-INC. All rights reserved.</p></div></footer></body></html>
+</div><p class="download-note">Choose the package that matches your operating system and processor. <a href="https://github.com/DWI-INC/SolidWork/releases/latest">Release notes and all downloads ↗</a></p>
+  </div>
+</section>
+<section class="container related-section" aria-labelledby="related-heading">
+  <h2 id="related-heading">More apps from DWI</h2>
+  <div class="other-grid">
+<a class="other-item" href="freo.html"><img alt="" height="56" loading="lazy" src="../assets/freo.png" width="56"><span><strong>Freo</strong><small>Model parts and work on 3D designs.</small></span></a>
+<a class="other-item" href="calcium.html"><img alt="" height="56" loading="lazy" src="../assets/calcium.png" width="56"><span><strong>Calcium</strong><small>Convert units and switch between scientific and programmer modes.</small></span></a>
+<a class="other-item" href="wired-paper.html"><img alt="" height="56" loading="lazy" src="../assets/wired-paper.png" width="56"><span><strong>Wired Paper</strong><small>Edit DOCX files and export paginated documents as PDFs.</small></span></a>
+  </div>
+</section>
+</main><footer class="footer">
+<div class="container footer-inner">
+<div class="footer-brand"><a class="wordmark" href="../index.html"><img alt="" class="site-logo" src="../assets/logo-mark.webp"><span>DWI<span class="brand-period">.</span></span></a><p>Independent software and hardware from Innsbruck, Austria</p><a class="text-link" href="mailto:hello@dwi-inc.net">hello@dwi-inc.net</a></div>
+<nav aria-label="Footer" class="footer-links">
+<div><h2>Software</h2><a href="../Products/solidwork.html">SolidWork</a><a href="../Products/freo.html">Freo</a><a href="../software.html?collection=open-apps">Open Apps</a><a href="../software.html?collection=wired-office">Wired Office</a><a href="../software.html">All apps</a></div>
+<div><h2>Project</h2><a href="../hardware.html">Hardware</a><a href="../index.html#open-source">Open Source</a><a href="../about.html">About</a><a href="../index.html#contact">Contact</a><a href="https://github.com/DWI-INC">GitHub ↗</a></div>
+<div><h2>Legal</h2><a href="../nutzungsbedingungen.html#section-1">Impressum</a><a href="../datenschutz.html">Datenschutz</a><a href="../nutzungsbedingungen.html">Nutzungsbedingungen</a></div>
+</nav>
+<p class="footer-note">© <span id="year">2026</span> DWI-INC. All rights reserved.</p>
+</div>
+</footer></body></html>

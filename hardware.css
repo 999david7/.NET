@@ -26,20 +26,26 @@
 .hardware-model { margin: 0; }
 .hardware-model .case-stage {
     cursor: grab;
-    touch-action: none;
-    background:
-        radial-gradient(ellipse at center, #889bb723, transparent 70%),
-        radial-gradient(#ffffff24 .8px, transparent 1px) center / 20px 20px;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+    background: radial-gradient(ellipse at center, #a8957a24, transparent 68%);
 }
 .hardware-model .case-stage:active { cursor: grabbing; }
-.hardware-model figcaption { color: var(--muted); font: 13px ui-monospace, monospace; }
+.hardware-model .case-3d { --w: 400px; --d: 270px; --base: 56px; --lid: 38px; transition: transform .25s ease-out; }
+.hardware-model .case-3d.is-dragging { transition: none; }
+.hardware-model .case-gadget svg { width: 44px; height: 44px; }
+.hardware-model figcaption { align-items: baseline; color: var(--muted); font-size: 14px; }
+.hardware-model figcaption .text-link { flex: none; }
 @media (max-width: 850px) {
     .hardware-card { grid-template-columns: 1fr; gap: 16px; padding-block: 48px; }
     .hardware-copy { display: contents; }
     .hardware-copy h1 { margin: 0; }
     .hardware-copy .section-kicker { margin: 0; }
     .hardware-model { grid-row: 3; }
-    .hardware-model .case-stage { min-height: 290px; }
+    .hardware-model .case-stage { min-height: 410px; align-items: end; padding-bottom: 84px; }
+    .hardware-model .case-3d { --w: 250px; --d: 172px; --base: 42px; --lid: 30px; }
+    .hardware-model .case-gadget svg { width: 30px; height: 30px; }
     .hardware-copy dl { max-width: none; font-size: 14px; }
     .hardware-copy .hero-copy { margin: 0 0 12px; }
 }

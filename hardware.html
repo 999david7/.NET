@@ -7,16 +7,26 @@
 <meta name="color-scheme" content="dark">
 <meta name="description" content="The Bond Case, a James Bond film library inside a suitcase, and a planned string of snowflake lights for winter.">
 <title>Hardware — DWI</title>
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="canonical" href="https://www.dwi-inc.net/hardware.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="DWI">
+<meta property="og:title" content="Hardware — DWI">
+<meta property="og:description" content="The Bond Case, a James Bond film library inside a suitcase, and a planned string of snowflake lights for winter.">
+<meta property="og:url" content="https://www.dwi-inc.net/hardware.html">
+<meta property="og:image" content="https://www.dwi-inc.net/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.__dwiFx)document.documentElement.classList.add("reveal-all")},2500)</script>
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="hardware.css">
 <script src="script.js" defer></script>
+<script src="case.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
 <div class="container header-inner">
-<a aria-label="DWI homepage" class="wordmark" href="index.html"><img alt="" class="site-logo" src="Logo.png"/><span>DWI<span class="brand-period">.</span></span></a>
+<a aria-label="DWI homepage" class="wordmark" href="index.html"><img alt="" class="site-logo" src="assets/logo-mark.webp"/><span>DWI<span class="brand-period">.</span></span></a>
 <button aria-controls="main-nav" aria-expanded="false" aria-label="Open navigation" class="menu-toggle" type="button"><span></span><span></span><span></span></button>
 <nav aria-label="Main navigation" class="nav" id="main-nav">
 <a href="software.html">Software</a><a href="hardware.html" aria-current="page">Hardware</a>
@@ -39,17 +49,8 @@
     </dl>
   </div>
   <figure class="hardware-model">
-    <div class="case-stage">
-        <div class="case-3d">
-          <div class="case-face case-front"><strong>DWI</strong></div>
-          <div class="case-face case-back"></div>
-          <div class="case-face case-left"></div>
-          <div class="case-face case-right"></div>
-          <div class="case-face case-top"></div>
-          <div class="case-face case-bottom"></div>
-        </div>
-      </div>
-    <figcaption>Concept model <span>Drag to rotate</span></figcaption>
+    <div class="case-stage" data-case="full"></div>
+    <figcaption><span>Concept model with placeholder gadgets. Drag to rotate.</span> <button class="text-link" data-case-toggle hidden type="button">Open the case</button></figcaption>
   </figure>
 </section>
 <section class="container project-note" aria-labelledby="case-design" data-scene="ring" data-scene-x="-0.4" data-scene-alpha="0.22">
@@ -70,35 +71,16 @@
   </div>
 </section>
 </main>
-<footer class="footer"><div class="container"><p class="footer-giant" aria-hidden="true">DWI-INC</p></div><div class="container footer-inner"><div class="footer-brand">DWI<span class="brand-period">.</span><small>Independent software &amp; hardware development</small></div><div class="footer-links"><a href="software.html">Software</a><a href="hardware.html">Hardware</a><a href="index.html#open-source">Open Source</a><a href="about.html">About</a><a href="mailto:hello@dwi-inc.net">Contact</a><a href="nutzungsbedingungen.html#section-1">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="nutzungsbedingungen.html">Nutzungsbedingungen</a></div><p>© <span id="year">2026</span> DWI-INC. All rights reserved.</p></div></footer>
-<script>
-// Drag to rotate the 3D case.
-(() => {
-  const stage = document.querySelector(".hardware-card .case-stage");
-  const box = stage && stage.querySelector(".case-3d");
-  if (!box) return;
-  let dragging = false, startX = 0, startY = 0, rx = -18, ry = 0;
-  stage.addEventListener("pointerdown", event => {
-    dragging = true; startX = event.clientX; startY = event.clientY;
-    const running = box.getAnimations ? box.getAnimations()[0] : null;
-    const angle = running && running.currentTime ? (running.currentTime / 16000 * 360) % 360 : 0;
-    ry = box.dataset.ry ? Number(box.dataset.ry) : angle;
-    rx = box.dataset.rx ? Number(box.dataset.rx) : -18;
-    box.style.animation = "none";
-    box.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
-    stage.setPointerCapture(event.pointerId);
-  });
-  stage.addEventListener("pointermove", event => {
-    if (!dragging) return;
-    const nx = Math.max(-70, Math.min(70, rx - (event.clientY - startY) * 0.4));
-    const ny = ry + (event.clientX - startX) * 0.5;
-    box.style.transform = `rotateX(${nx}deg) rotateY(${ny}deg)`;
-    box.dataset.rx = nx; box.dataset.ry = ny;
-  });
-  const stop = () => { dragging = false; };
-  stage.addEventListener("pointerup", stop);
-  stage.addEventListener("pointercancel", stop);
-})();
-</script>
+<footer class="footer">
+<div class="container footer-inner">
+<div class="footer-brand"><a class="wordmark" href="index.html"><img alt="" class="site-logo" src="assets/logo-mark.webp"><span>DWI<span class="brand-period">.</span></span></a><p>Independent software and hardware from Innsbruck, Austria</p><a class="text-link" href="mailto:hello@dwi-inc.net">hello@dwi-inc.net</a></div>
+<nav aria-label="Footer" class="footer-links">
+<div><h2>Software</h2><a href="Products/solidwork.html">SolidWork</a><a href="Products/freo.html">Freo</a><a href="software.html?collection=open-apps">Open Apps</a><a href="software.html?collection=wired-office">Wired Office</a><a href="software.html">All apps</a></div>
+<div><h2>Project</h2><a href="hardware.html">Hardware</a><a href="index.html#open-source">Open Source</a><a href="about.html">About</a><a href="index.html#contact">Contact</a><a href="https://github.com/DWI-INC">GitHub ↗</a></div>
+<div><h2>Legal</h2><a href="nutzungsbedingungen.html#section-1">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="nutzungsbedingungen.html">Nutzungsbedingungen</a></div>
+</nav>
+<p class="footer-note">© <span id="year">2026</span> DWI-INC. All rights reserved.</p>
+</div>
+</footer>
 </body>
 </html>

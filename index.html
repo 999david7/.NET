@@ -5,20 +5,31 @@
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="#09090b" name="theme-color"/>
 <meta content="dark" name="color-scheme"/>
-<meta content="DWI-INC builds independent software and hardware: engineering, productivity, browser, utility, and office apps for macOS, Windows, and Linux." name="description"/>
-<title>DWI-INC — Desktop apps and hardware</title>
+<meta content="13 free, open-source desktop apps for CAD, documents, music, notes and more. No account, no telemetry. Built by David Winkler in Innsbruck, Austria." name="description"/>
+<title>DWI — Free, open-source desktop apps</title>
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="canonical" href="https://www.dwi-inc.net/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="DWI">
+<meta property="og:title" content="DWI — Free, open-source desktop apps">
+<meta property="og:description" content="13 free, open-source desktop apps for CAD, documents, music, notes and more. No account, no telemetry. Built by David Winkler in Innsbruck, Austria.">
+<meta property="og:url" content="https://www.dwi-inc.net/">
+<meta property="og:image" content="https://www.dwi-inc.net/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.__dwiFx)document.documentElement.classList.add("reveal-all")},2500)</script>
 <link as="font" crossorigin="" href="assets/fonts/inter-latin-wght-normal.woff2" rel="preload" type="font/woff2"/>
-<link as="font" crossorigin="" href="assets/fonts/instrument-serif-latin-400-italic.woff2" rel="preload" type="font/woff2"/>
 <link href="styles.css" rel="stylesheet"/>
+<link href="demos.css" rel="stylesheet"/>
 <script defer="" src="script.js"></script>
 <script defer="" src="home.js"></script>
+<script defer="" src="demos.js"></script>
+<script defer="" src="case.js"></script>
 </head>
 <body class="home">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
 <div class="container header-inner">
-<a aria-label="DWI homepage" class="wordmark" href="index.html"><img alt="" class="site-logo" src="Logo.png"/><span>DWI<span class="brand-period">.</span></span></a>
+<a aria-label="DWI homepage" class="wordmark" href="index.html"><img alt="" class="site-logo" src="assets/logo-mark.webp"/><span>DWI<span class="brand-period">.</span></span></a>
 <button aria-controls="main-nav" aria-expanded="false" aria-label="Open navigation" class="menu-toggle" type="button"><span></span><span></span><span></span></button>
 <nav aria-label="Main navigation" class="nav" id="main-nav">
 <a href="software.html">Software</a><a href="hardware.html">Hardware</a>
@@ -30,67 +41,150 @@
 </header>
 <main id="main">
 
-<section aria-labelledby="hero-title" class="hero container" id="top" data-scene="galaxy" data-scene-x="0.42" data-scene-scale="1.3" data-scene-alpha="0.35">
-<div class="hero-visual" data-hero-3d aria-hidden="true"><img alt="" class="hero-logo-fallback" src="Logo.png"/><span class="hero-visual-hint">Drag to rotate</span></div>
-<h1 id="hero-title" data-split><span class="line">Desktop apps</span> <span class="line">&amp; <span class="serif">hardware</span><span class="headline-period">.</span></span></h1>
-<p class="hero-copy" data-reveal style="--delay:.5s">An independent project from Innsbruck, Austria. All 13 desktop apps are free and open source.</p>
-<div class="actions" data-reveal style="--delay:.62s">
-<a class="button button-primary" href="software.html">Explore software <span aria-hidden="true">→</span></a>
+<section aria-labelledby="hero-title" class="hero container" id="top" data-scene="galaxy" data-scene-x="0.42" data-scene-scale="1.3" data-scene-alpha="0.3">
+<div class="hero-visual" data-hero-3d aria-hidden="true"><img alt="" class="hero-logo-fallback" src="assets/logo-mark.webp"/><span class="hero-visual-hint">Drag to rotate</span></div>
+<div class="hero-text">
+<h1 id="hero-title" data-split><span class="line">Free desktop apps.</span> <span class="line">No account needed.</span></h1>
+<p class="hero-copy" data-reveal style="--delay:.35s">13 open-source apps for CAD, documents, music, notes and more. Built by David Winkler in Innsbruck, Austria.</p>
+<div class="actions" data-reveal style="--delay:.45s">
+<a class="button button-primary" data-os-link href="software.html"><span data-os-label>Browse all 13 apps</span> <span aria-hidden="true">→</span></a>
+<a class="text-link" href="https://github.com/DWI-INC">Source code on GitHub ↗</a>
+</div>
+</div>
+<ul aria-label="All 13 apps" class="app-dock" data-dock>
+<li><a href="Products/solidwork.html"><img alt="" height="64" src="assets/solidwork.png" width="64"/><span>SolidWork</span></a></li>
+<li><a href="Products/freo.html"><img alt="" height="64" src="assets/freo.png" width="64"/><span>Freo</span></a></li>
+<li><a href="Products/wired-paper.html"><img alt="" height="64" src="assets/wired-paper.png" width="64"/><span>Wired Paper</span></a></li>
+<li><a href="Products/wired-grid.html"><img alt="" height="64" src="assets/wired-grid.png" width="64"/><span>Wired Grid</span></a></li>
+<li><a href="Products/wired-slides.html"><img alt="" height="64" src="assets/wired-slides.png" width="64"/><span>Wired Slides</span></a></li>
+<li><a href="Products/quill.html"><img alt="" height="64" src="assets/quill.png" width="64"/><span>Quill</span></a></li>
+<li><a href="Products/melora.html"><img alt="" height="64" src="assets/melora.png" width="64"/><span>Melora</span></a></li>
+<li><a href="Products/lbrowser.html"><img alt="" height="64" src="assets/lbrowser.png" width="64"/><span>LBrowser</span></a></li>
+<li><a href="Products/times.html"><img alt="" height="64" src="assets/times.png" width="64"/><span>Times</span></a></li>
+<li><a href="Products/keepy.html"><img alt="" height="64" src="assets/keepy.png" width="64"/><span>Keepy</span></a></li>
+<li><a href="Products/cloudy.html"><img alt="" height="64" src="assets/cloudy.png" width="64"/><span>Cloudy</span></a></li>
+<li><a href="Products/calcium.html"><img alt="" height="64" src="assets/calcium.png" width="64"/><span>Calcium</span></a></li>
+<li><a href="Products/ghosty.html"><img alt="" height="64" src="assets/ghosty.png" width="64"/><span>Ghosty</span></a></li>
+</ul>
+</section>
+
+<section aria-labelledby="solidwork-heading" class="section container flagship" id="solidwork" data-scene="mobius" data-scene-x="-0.45" data-scene-scale="1" data-scene-alpha="0.2">
+<div class="lead">
+<h2 id="solidwork-heading">Change a dimension and the part follows</h2>
+<p>That’s parametric CAD, and it’s how SolidWork works. You sketch a part with real measurements and can still change every one of them later. It runs on macOS, Windows and Linux.</p>
+</div>
+<div class="bracket" data-demo="bracket">
+<div class="bracket-panel">
+<div class="bracket-control"><label for="dim-length">Length <output for="dim-length">120 mm</output></label><input id="dim-length" max="150" min="90" name="length" type="range" value="120"/></div>
+<div class="bracket-control"><label for="dim-width">Width <output for="dim-width">80 mm</output></label><input id="dim-width" max="100" min="66" name="width" type="range" value="80"/></div>
+<div class="bracket-control"><label for="dim-boss">Boss height <output for="dim-boss">42 mm</output></label><input id="dim-boss" max="70" min="8" name="boss" type="range" value="42"/></div>
+<div class="bracket-control"><label for="dim-hole">Hole diameter <output for="dim-hole">12 mm</output></label><input id="dim-hole" max="18" min="5" name="hole" type="range" value="12"/></div>
+<button class="bracket-reset" data-reset type="button">Reset dimensions</button>
+<dl class="bracket-facts"><div><dt>Volume</dt><dd data-volume>–</dd></div><div><dt>Mass in aluminium</dt><dd data-mass>–</dd></div></dl>
+</div>
+<div class="bracket-stage"><p class="bracket-hint">Drag to rotate</p></div>
+</div>
+<p class="demo-caption" data-demo="caption">This is a small browser demo, not SolidWork itself. The app adds sketches, assemblies, drawings, simulation and circuit boards.</p>
+<figure class="app-shot" data-reveal>
+<img alt="SolidWork workspace with the feature tree on the left and a bracket with a central boss and four mounting holes" height="950" loading="lazy" src="assets/previews/solidwork.webp" width="1600"/>
+<figcaption><span>A bracket like this one, open in SolidWork.</span> <a class="text-link" href="Products/solidwork.html">See SolidWork →</a></figcaption>
+</figure>
+</section>
+
+<section aria-labelledby="everyday-heading" class="daylight" id="everyday">
+<div class="container">
+<div class="lead">
+<h2 id="everyday-heading">Small apps for everyday things</h2>
+<p>Weather, sums, clocks, notes, music and reminders, each in its own app for the Mac. Melora, the music player, also runs on Windows and Linux.</p>
+</div>
+<article class="everyday-wide">
+<div class="everyday-copy">
+<img alt="" height="72" src="assets/cloudy.png" width="72"/>
+<h3>Cloudy</h3>
+<p>Current conditions with an animated sky, an hourly forecast and the next 10 days. Save the cities you care about and switch between them.</p>
+<a class="text-link" href="Products/cloudy.html">See Cloudy →</a>
+</div>
+<img alt="Cloudy showing light rain in Innsbruck with hourly temperatures, wind, humidity and a 10-day forecast" class="everyday-shot" height="945" loading="lazy" src="assets/previews/cloudy.webp" width="1440"/>
+</article>
+<div class="everyday-pair">
+<article>
+<div class="notes" data-demo="math-notes">
+<div class="notes-bar"><span>Browser demo. Edit any line.</span></div>
+<div class="notes-sheet"><textarea aria-label="Math notes, one calculation per line" autocapitalize="off" autocomplete="off" rows="6" spellcheck="false" wrap="off">rent = 640
+food = 90 * 4
+train = 49.50
+total = rent + food + train
+total / 3
+total * 12</textarea><div aria-label="Results" class="notes-results" role="group"></div></div>
+</div>
+<div class="everyday-copy">
+<img alt="" height="72" src="assets/calcium.png" width="72"/>
+<h3>Calcium</h3>
+<p>A calculator with scientific and programmer modes. In Math Notes you write sums line by line and reuse the values you name.</p>
+<a class="text-link" href="Products/calcium.html">See Calcium →</a>
+</div>
+</article>
+<article>
+<div class="clock" data-demo="world-clock">
+<div class="clock-bar"><span>Browser demo. Yellow is daylight.</span></div>
+<ul>
+<li data-lat="47.27" data-lon="11.39" data-zone="Europe/Vienna"><span class="clock-city">Innsbruck</span><span class="clock-state"></span><time></time></li>
+<li data-lat="40.71" data-lon="-74.01" data-zone="America/New_York"><span class="clock-city">New York</span><span class="clock-state"></span><time></time></li>
+<li data-lat="35.68" data-lon="139.69" data-zone="Asia/Tokyo"><span class="clock-city">Tokyo</span><span class="clock-state"></span><time></time></li>
+</ul>
+</div>
+<div class="everyday-copy">
+<img alt="" height="72" src="assets/times.png" width="72"/>
+<h3>Times</h3>
+<p>A world clock that shows where the sun is up, with repeat alarms, several timers at once and a stopwatch with laps.</p>
+<a class="text-link" href="Products/times.html">See Times →</a>
+</div>
+</article>
+</div>
 </div>
 </section>
 
-<section aria-labelledby="collections-heading" class="container" id="collections" data-scene="mobius" data-scene-x="-0.45" data-scene-scale="1" data-scene-alpha="0.35">
-<h2 class="section-kicker" id="collections-heading"><span class="num">01</span> Software collections</h2>
-<p id="solidwork">Our flagship app, <a href="Products/solidwork.html">SolidWork</a>, brings 3D CAD to macOS, Windows and Linux.</p>
-<div id="software">
-<a class="collection-row" href="software.html?collection=dwi" data-reveal>
-<strong>DWI</strong><span>Design and engineering tools</span><span aria-hidden="true">↗</span>
+<section aria-labelledby="collections-heading" class="section container" id="collections" data-scene="mobius" data-scene-x="-0.45" data-scene-scale="1" data-scene-alpha="0.3">
+<h2 id="collections-heading">All 13 apps, in three collections</h2>
+<div class="collection-list" id="software">
+<a class="collection-row" href="software.html?collection=dwi">
+<strong>DWI</strong><span class="collection-about">Design and engineering tools<small>SolidWork and Freo</small></span><span aria-hidden="true">→</span>
 </a>
-<a class="collection-row" href="software.html?collection=open-apps" data-reveal>
-<strong>Open Apps</strong><span>Everyday apps and utilities</span><span aria-hidden="true">↗</span>
+<a class="collection-row" href="software.html?collection=open-apps">
+<strong>Open Apps</strong><span class="collection-about">Everyday apps and utilities<small>Quill, Melora, Times, Keepy, LBrowser, Cloudy, Calcium and Ghosty</small></span><span aria-hidden="true">→</span>
 </a>
-<a class="collection-row" href="software.html?collection=wired-office" data-reveal>
-<strong>Wired Office</strong><span>An open-source alternative to Microsoft Office</span><span aria-hidden="true">↗</span>
+<a class="collection-row" href="software.html?collection=wired-office">
+<strong>Wired Office</strong><span class="collection-about">An open-source alternative to Microsoft Office<small>Wired Paper, Wired Grid and Wired Slides</small></span><span aria-hidden="true">→</span>
 </a>
 </div>
 </section>
 
-<section aria-labelledby="open-heading" class="statement-band container" id="open-source" data-scene="sphere" data-scene-x="0.35" data-scene-scale="1.2" data-scene-alpha="0.4">
-<h2 class="section-kicker" id="open-heading"><span class="num">02</span> Open source</h2>
-<p class="statement-big" data-accent="open">All 13 apps are open source. None collect user data or send telemetry.</p>
-<div class="actions">
-<a class="text-link" href="software.html#privacy">Privacy and offline use →</a>
-<a class="text-link" href="https://github.com/DWI-INC">DWI on GitHub ↗</a>
-<a class="text-link" href="https://github.com/999david7">David’s repositories ↗</a>
-</div>
+<section aria-labelledby="open-heading" class="statement-band container" id="open-source" data-scene="sphere" data-scene-x="0.35" data-scene-scale="1.2" data-scene-alpha="0.35">
+<h2 class="visually-hidden" id="open-heading">Open source and privacy</h2>
+<p class="statement-big">All 13 apps are open source. None collect user data or send telemetry.</p>
+<dl class="promise-list">
+<div><dt>Check it yourself</dt><dd>Every app’s page links to its source code. You can read it, report a bug or send a change.<a class="text-link" href="https://github.com/999david7">David’s repositories ↗</a></dd></div>
+<div><dt>Works offline</dt><dd>Most of the apps run without a connection. LBrowser needs one to load websites, and weather needs fresh data.<a class="text-link" href="software.html#privacy">Privacy and offline use →</a></dd></div>
+<div><dt>Self-funded</dt><dd>I pay for DWI out of my monthly income. All the apps available today are free.<a class="text-link" href="about.html#ownership">How DWI works →</a></dd></div>
+</dl>
 </section>
 
-<section aria-labelledby="hardware-teaser-heading" class="section container" data-scene="cube" data-scene-x="0.45" data-scene-scale="0.8" data-scene-alpha="0.25">
-<div class="split-feature" data-reveal>
+<section aria-labelledby="hardware-teaser-heading" class="section container" id="hardware" data-scene="cube" data-scene-x="0.45" data-scene-scale="0.8" data-scene-alpha="0.2">
+<div class="split-feature">
 <div>
-<p class="section-kicker">Hardware</p>
 <h2 id="hardware-teaser-heading" class="display-2">The Bond Case</h2>
-<p>A client concept for a James Bond film library inside a suitcase. Press a gadget from a film to play it on the built-in screen.</p>
-<a class="button button-primary" href="hardware.html">Explore the concept <span aria-hidden="true">→</span></a>
+<p>A hardware concept for a client: a James Bond film library inside a suitcase. Press a gadget from a film and it plays on the built-in screen.</p>
+<a class="button button-primary" href="hardware.html">Open the case <span aria-hidden="true">→</span></a>
 </div>
-<div class="case-stage" aria-hidden="true">
-<div class="case-3d">
-<div class="case-face case-front"><strong>DWI</strong></div>
-<div class="case-face case-back"></div>
-<div class="case-face case-left"></div>
-<div class="case-face case-right"></div>
-<div class="case-face case-top"></div>
-<div class="case-face case-bottom"></div>
-</div>
-</div>
+<div aria-hidden="true" class="case-stage" data-case></div>
 </div>
 </section>
 
 <section aria-labelledby="about-heading" class="section container about" id="about" data-scene="ring" data-scene-x="-0.5" data-scene-scale="0.9" data-scene-alpha="0.3">
-<div><p class="section-kicker"><span class="num">03</span> The project</p><h2 id="about-heading">About DWI</h2></div>
+<h2 id="about-heading">Who’s behind DWI</h2>
 <div class="about-copy" data-reveal>
-<p class="project-name">David Winkler International – Next Generation Open Source Coding Project</p>
 <p>I’m David Winkler. I got into web development because I couldn’t find enough good websites about coffee. In 2026, I started DWI to build alternatives to the apps I used every day.</p>
+<p class="project-name">DWI stands for David Winkler International – Next Generation Open Source Coding Project.</p>
 <a class="text-link" href="about.html">More about DWI →</a>
 </div>
 </section>
@@ -101,6 +195,16 @@
 <a class="contact-mail" href="mailto:hello@dwi-inc.net">hello@dwi-inc.net</a>
 </section>
 </main>
-<footer class="footer"><div class="container"><p class="footer-giant" aria-hidden="true">DWI-INC</p></div><div class="container footer-inner"><div class="footer-brand">DWI<span class="brand-period">.</span><small>Independent software &amp; hardware development</small></div><div class="footer-links"><a href="software.html">Software</a><a href="hardware.html">Hardware</a><a href="index.html#open-source">Open Source</a><a href="about.html">About</a><a href="mailto:hello@dwi-inc.net">Contact</a><a href="nutzungsbedingungen.html#section-1">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="nutzungsbedingungen.html">Nutzungsbedingungen</a></div><p>© <span id="year">2026</span> DWI-INC. All rights reserved.</p></div></footer>
+<footer class="footer">
+<div class="container footer-inner">
+<div class="footer-brand"><a class="wordmark" href="index.html"><img alt="" class="site-logo" src="assets/logo-mark.webp"><span>DWI<span class="brand-period">.</span></span></a><p>Independent software and hardware from Innsbruck, Austria</p><a class="text-link" href="mailto:hello@dwi-inc.net">hello@dwi-inc.net</a></div>
+<nav aria-label="Footer" class="footer-links">
+<div><h2>Software</h2><a href="Products/solidwork.html">SolidWork</a><a href="Products/freo.html">Freo</a><a href="software.html?collection=open-apps">Open Apps</a><a href="software.html?collection=wired-office">Wired Office</a><a href="software.html">All apps</a></div>
+<div><h2>Project</h2><a href="hardware.html">Hardware</a><a href="index.html#open-source">Open Source</a><a href="about.html">About</a><a href="index.html#contact">Contact</a><a href="https://github.com/DWI-INC">GitHub ↗</a></div>
+<div><h2>Legal</h2><a href="nutzungsbedingungen.html#section-1">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="nutzungsbedingungen.html">Nutzungsbedingungen</a></div>
+</nav>
+<p class="footer-note">© <span id="year">2026</span> DWI-INC. All rights reserved.</p>
+</div>
+</footer>
 </body>
 </html>

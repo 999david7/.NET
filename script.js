@@ -54,6 +54,75 @@ document.querySelectorAll("img[data-logo]").forEach(img => {
 });
 
 /* --------------------------------------------------------------------------
+   Visitor's operating system, used only to point at the matching downloads.
+   -------------------------------------------------------------------------- */
+const visitorSystem = (() => {
+  const agent = navigator.userAgent;
+  if (/android|iphone|ipad|ipod/i.test(agent) || (/macintosh/i.test(agent) && navigator.maxTouchPoints > 1)) return null;
+  if (/macintosh|mac os x/i.test(agent)) return { id: "macos", label: "macOS", device: "Mac" };
+  if (/windows/i.test(agent)) return { id: "windows", label: "Windows", device: "Windows PC" };
+  if (/linux|x11/i.test(agent) && !/cros/i.test(agent)) return { id: "linux", label: "Linux", device: "Linux PC" };
+  return null;
+})();
+window.dwiSystem = visitorSystem;
+
+// Homepage: the main button leads straight to the apps for this system.
+if (visitorSystem) document.querySelectorAll("[data-os-link]").forEach(link => {
+  link.href = `software.html?platform=${visitorSystem.id}`;
+  link.querySelector("[data-os-label]").textContent = `See the apps for ${visitorSystem.label}`;
+});
+
+// Product pages: open the matching download group and say so if there is none.
+function markSystemDownloads() {
+  const list = document.querySelector("#download .release-list");
+  if (!list || !visitorSystem || list.dataset.system) return;
+  const groups = [...list.querySelectorAll(".download-platform")];
+  const group = groups.find(item => item.querySelector("summary > span, :scope > span")?.textContent.trim() === visitorSystem.label);
+  const single = groups.length ? null : list.querySelector(".release-item strong");
+  const available = group ? group.matches("details") : Boolean(single?.textContent.includes(visitorSystem.label));
+  if (!group && !single) return;
+  list.dataset.system = visitorSystem.id;
+  if (available && group) {
+    const badge = document.createElement("small");
+    badge.className = "system-badge";
+    badge.textContent = "Your system";
+    group.querySelector("summary > span").append(badge);
+    group.open = true;
+    const builds = group.querySelectorAll(".download-architecture");
+    if (builds.length === 1) builds[0].open = true;
+  }
+  let hint = document.querySelector(".system-hint");
+  if (available) { hint?.remove(); return; }
+  if (!hint) {
+    hint = document.createElement("p");
+    hint.className = "system-hint";
+    list.before(hint);
+  }
+  const name = document.querySelector(".product-intro h1")?.textContent.replace(/\.$/, "") || "This app";
+  hint.textContent = `${name} doesn’t have a ${visitorSystem.label} version yet.`;
+}
+markSystemDownloads();
+document.addEventListener("dwi:releases-updated", markSystemDownloads);
+
+/* --------------------------------------------------------------------------
+   App dock: icons near the pointer grow a little
+   -------------------------------------------------------------------------- */
+document.querySelectorAll("[data-dock]").forEach(dock => {
+  const icons = [...dock.querySelectorAll("img")];
+  icons.forEach((icon, index) => icon.closest("li").style.setProperty("--i", index));
+  if (!finePointer || reduceMotion) return;
+  dock.addEventListener("pointermove", event => {
+    icons.forEach(icon => {
+      const cell = icon.closest("li").getBoundingClientRect();
+      const distance = Math.hypot(event.clientX - (cell.left + cell.width / 2), event.clientY - (cell.top + cell.height / 2));
+      const near = Math.max(0, 1 - distance / 170);
+      icon.style.setProperty("--dock-s", (1 + near * near * 0.42).toFixed(3));
+    });
+  });
+  dock.addEventListener("pointerleave", () => icons.forEach(icon => icon.style.removeProperty("--dock-s")));
+});
+
+/* --------------------------------------------------------------------------
    Active tab: mark in-page sections (Open Source / About / Contact)
    -------------------------------------------------------------------------- */
 (() => {
@@ -113,7 +182,7 @@ onScrollChrome();
   const curtain = document.createElement("div");
   curtain.className = "page-curtain";
   curtain.setAttribute("aria-hidden", "true");
-  curtain.innerHTML = `<img src="${base}Logo.png" alt="">`;
+  curtain.innerHTML = `<img src="${base}assets/logo-mark.webp" alt="">`;
   document.body.append(curtain);
 
   document.addEventListener("click", event => {
@@ -274,12 +343,8 @@ if (finePointer && !reduceMotion) {
 (() => {
   const statements = [...document.querySelectorAll(".statement-big")];
   statements.forEach(statement => {
-    const accents = (statement.dataset.accent || "").split(",").map(word => word.trim().toLowerCase()).filter(Boolean);
     const words = statement.textContent.trim().split(/\s+/);
-    statement.innerHTML = words.map(word => {
-      const clean = word.toLowerCase().replace(/[^\p{L}\p{N}-]/gu, "");
-      return `<span class="w${accents.includes(clean) ? " accent" : ""}">${word}</span>`;
-    }).join(" ");
+    statement.innerHTML = words.map(word => `<span class="w">${word}</span>`).join(" ");
   });
   const previews = [...document.querySelectorAll(".product-preview img")];
   if (!statements.length && !previews.length) return;
